@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Status Results</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .status-badge {
+            font-size: 1rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: white;
+        }
+
+        .badge-approved {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #007bff;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            color: #212529;
+            font-weight: 600;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e9ecef;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: -1.75rem;
+                top: 1.5rem;
+                width: 12px;
+                height: 12px;
+                background: #007bff;
+                border-radius: 50%;
+                border: 3px solid white;
+                box-shadow: 0 0 0 3px #007bff;
+            }
+
+        .remarks-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-left: 5px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="page-header text-center">
+        <div class="container">
+            <nav class="mb-3">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="#">Application Portal</a></li>
+                    <li class="breadcrumb-item active text-white">Status Results</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold mb-2">Application Status</h1>
+            <p class="lead">Your application details and current status</p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-8">
+                    <div class="application-card bg-white rounded shadow p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h2 class="fw-bold mb-1">Computer Science</h2>
+                                <p class="text-muted mb-0">Computer Science & Engineering</p>
+                            </div>
+                            <span class="status-badge badge-approved">Approved</span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="detail-item">
+                                    <div class="detail-label">Application Number</div>
+                                    <div class="detail-value">APP-2024-001</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="detail-item">
+                                    <div class="detail-label">Application Date</div>
+                                    <div class="detail-value">Jan 15, 2024</div>
+                                </div>
+                            </div>
+                          z
+                        </div>
+
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

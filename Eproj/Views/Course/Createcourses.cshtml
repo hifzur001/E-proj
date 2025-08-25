@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-green: #f8fafc;
+            --accent-green: #34d399;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #0f172a;
+            --muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow-1: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-2: 0 8px 24px rgba(2,6,23,0.08);
+            --shadow-3: 0 16px 40px rgba(2,6,23,0.12);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(180deg, var(--light-green) 0%, #eef2f7 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34,197,94,0.12);
+            color: var(--dark-green);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 10px 0 10px;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Filters */
+        .filter-controls {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-1);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .input-group .form-control {
+            border-radius: 12px;
+            padding: 12px 14px;
+            border-color: var(--border);
+        }
+
+        .input-group-text {
+            border-radius: 12px 0 0 12px;
+            border-color: var(--border);
+            background: #f8fafc;
+        }
+
+        .filter-select, .form-control {
+            border-radius: 12px;
+            padding: 10px 12px;
+            border-color: var(--border);
+            background: #fff;
+        }
+
+        /* Form styling */
+        .form-container {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow-2);
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+            .form-group label {
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+                display: block;
+                color: var(--dark-color);
+            }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.25rem rgba(34, 197, 94, 0.25);
+        }
+
+        /* Grid */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Card */
+        .program-card {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-1);
+            transform: translateY(0);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+            .program-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-2);
+                border-color: #cbd5e1;
+            }
+
+        .program-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .campus-btn {
+            background: transparent !important;
+            border: 2px solid white !important;
+            color: var(--primary-green) !important;
+            backdrop-filter: blur(10px) !important;
+        }
+
+            .campus-btn:hover {
+                background: var(--primary-green) !important;
+                color: white !important;
+                border-color: var(--primary-green) !important;
+                transform: translateY(-3px) !important;
+                box-shadow: var(--shadow-heavy) !important;
+                animation: flip 0.8s ease forwards;
+            }
+
+        .program-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: max-content;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px dashed #a7f3d0;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .program-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.3;
+            min-height: 2.6em; /* 2 lines reserved */
+        }
+
+        .program-dept {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: .95rem;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+            .program-dept i {
+                color: var(--primary-green);
+            }
+
+        .program-desc {
+            color: #334155;
+            font-size: .92rem;
+            margin: 0;
+            min-height: 3.6em; /* keep height stable (approx 3 lines) */
+        }
+
+        .program-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .meta-value {
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .meta-label {
+            font-size: .75rem;
+            color: var(--muted);
+        }
+
+        .program-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-outline-custom,
+        .btn-primary-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            padding: 10px 14px;
+            border: 2px solid transparent;
+            transition: all .2s ease;
+        }
+
+        .btn-outline-custom {
+            border-color: #cbd5e1;
+            color: #0f172a;
+            background: #fff;
+        }
+
+            .btn-outline-custom:hover {
+                border-color: var(--dark-green);
+                color: var(--dark-green);
+            }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(16,185,129,0.25);
+        }
+
+            .btn-primary-custom:hover {
+                filter: brightness(.95);
+                transform: translateY(-1px);
+            }
+
+        /* Empty state */
+        .empty-state {
+            margin: 28px auto 0;
+            text-align: center;
+            padding: 28px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            color: var(--muted);
+            display: none; /* Initially hidden */
+            grid-column: span 12;
+        }
+
+        /* Modal and success message styling */
+        .modal-content {
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-3);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .program-detail-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .detail-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .detail-value {
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .detail-label {
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .alert-success-custom {
+            background-color: var(--light-green);
+            border-color: var(--accent-green);
+            color: var(--dark-green);
+            border-radius: 12px;
+            margin-top: 2rem;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="fas fa-plus-circle me-2"></i> Create a Course</span>
+                    <h2 class="section-title">Add a New Program</h2>
+                    <p class="section-description">Fill out the form below to add a new course to our catalog.</p>
+                </div>
+                <div class="form-container">
+                    <form id="courseForm" asp-action="Createcourses">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="courseTitle">Course Title</label>
+                                    <input type="text" class="form-control" id="courseTitle" required>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="courseDescription">Course Description</label>
+                                    <textarea class="form-control" id="courseDescription" rows="3" required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="courseLevel">Level</label>
+                                    <select class="form-select" id="courseLevel" required>
+                                        <option value="" disabled selected>Select a level</option>
+                                        <option value="UG">UG</option>
+                                        <option value="PG">PG</option>
+                                        <option value="Professional">Professional</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="courseDepartment">Department</label>
+                                    <select class="form-select" id="courseDepartment" required>
+                                        <option value="" disabled selected>Select a department</option>
+                                        <option value="Engineering & Technology">Engineering & Technology</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Life Sciences">Life Sciences</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="courseYears">Years</label>
+                                    <input type="number" class="form-control" id="courseYears" min="1" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="courseFees">Fees (per year)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" class="form-control" id="courseFees" min="0" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="courseSeats">Seats</label>
+                                    <input type="number" class="form-control" id="courseSeats" min="1" required>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button type="submit" class="btn btn-primary-custom w-100">
+                                    <i class="fas fa-plus-square me-2"></i> Create Course
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="successMessage" class="alert alert-success-custom" role="alert">
+                        <i class="fas fa-check-circle me-2"></i> Course created successfully!
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const courseForm = document.getElementById('courseForm');
+            const successMessage = document.getElementById('successMessage');
+
+            courseForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent the form from submitting and reloading the page
+
+                // Gather the form data
+                const newCourse = {
+                    title: document.getElementById('courseTitle').value,
+                    description: document.getElementById('courseDescription').value,
+                    level: document.getElementById('courseLevel').value,
+                    department: document.getElementById('courseDepartment').value,
+                    years: document.getElementById('courseYears').value,
+                    fees: document.getElementById('courseFees').value,
+                    seats: document.getElementById('courseSeats').value,
+                };
+
+                // Log the new course data to the console (simulating backend interaction)
+                console.log('New Course Created:', newCourse);
+
+                // Show a success message
+                successMessage.style.display = 'block';
+
+                // Clear the form fields
+                courseForm.reset();
+
+                // Hide the success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

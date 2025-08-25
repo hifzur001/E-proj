@@ -1,0 +1,538 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\hrrah\\Desktop\\Eproj\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admin\\adminlogin.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admin\\adminlogin.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admin\\admindashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admin\\admindashboard.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\departmen\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\departmen\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\faculty\\faculty.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\faculty\\faculty.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admission\\feestructure.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admission\\feestructure.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\course\\courses.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\course\\courses.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admission\\apply.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admission\\apply.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\facultycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\facultycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\facilitiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\facilitiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\departmencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\departmencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\facilities\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\facilities\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\admissioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\admissioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\course\\createcourses.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\course\\createcourses.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admission\\status.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admission\\status.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\admission\\searchstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\admission\\searchstatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|c:\\users\\hrrah\\desktop\\eproj\\eproj\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EE4FF6DA-E38E-4481-8EA2-E7B471E9E78F}|Eproj\\Eproj.csproj|solutionrelative:eproj\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\appsettings.json",
+              "RelativeDocumentMoniker": "Eproj\\appsettings.json",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\appsettings.json",
+              "RelativeToolTip": "Eproj\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-19T14:32:21.147Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminDashboard.html",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admin\\AdminDashboard.html",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admin\\AdminDashboard.html",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admin\\AdminDashboard.html",
+              "RelativeToolTip": "Eproj\\Views\\Admin\\AdminDashboard.html",
+              "ViewState": "AgIAAF0HAAAAAAAAAAAuwG0HAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-19T14:24:47.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminLogin.html",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admin\\AdminLogin.html",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admin\\AdminLogin.html",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admin\\AdminLogin.html",
+              "RelativeToolTip": "Eproj\\Views\\Admin\\AdminLogin.html",
+              "ViewState": "AgIAAH4CAAAAAAAAAAAuwKcCAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-19T14:23:46.621Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Departmen\\Index.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Departmen\\Index.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Departmen\\Index.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Departmen\\Index.cshtml",
+              "ViewState": "AgIAAF4HAAAAAAAAAAAAwIUHAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T11:29:20.516Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Faculty.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Faculty\\Faculty.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Faculty\\Faculty.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Faculty\\Faculty.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Faculty\\Faculty.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAAF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T21:50:01.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAAGMAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:09:43.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Auth\\Login.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAIICAAAAAAAAAAAAwKkCAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T21:23:15.722Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Program.cs",
+              "RelativeDocumentMoniker": "Eproj\\Program.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Program.cs",
+              "RelativeToolTip": "Eproj\\Program.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAzwAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T20:09:01.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "Eproj\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "Eproj\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAABICAAAAAAAAAAAAACgCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-08-18T21:29:00.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Courses.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Course\\Courses.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Course\\Courses.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Course\\Courses.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Course\\Courses.cshtml",
+              "ViewState": "AgIAAFAEAAAAAAAAAAAAAFoEAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T22:56:42.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Apply.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\Apply.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admission\\Apply.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\Apply.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Admission\\Apply.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:12:05.744Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admin\\dashboard.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admin\\dashboard.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admin\\dashboard.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Admin\\dashboard.cshtml",
+              "ViewState": "AgIAAGcFAAAAAAAAAAAjwHsFAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:05:12.934Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FeeStructure.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\FeeStructure.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admission\\FeeStructure.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\FeeStructure.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Admission\\FeeStructure.cshtml",
+              "ViewState": "AgIAAGsBAAAAAAAAAAAAAHEBAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:22:31.408Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAANQDAAAAAAAAAAAvwO0DAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T21:28:47.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "Eproj\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "Eproj\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAADABAAAAAAAAAAAUwHEBAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-19T11:25:04.883Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "FacultyController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\FacultyController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\FacultyController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\FacultyController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\FacultyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T21:49:37.084Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:10:32.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T21:22:16.002Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CourseController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\CourseController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\CourseController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\CourseController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\CourseController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T22:56:18.059Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "FacilitiesController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\FacilitiesController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\FacilitiesController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\FacilitiesController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\FacilitiesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-18T11:27:56.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Facilities\\Index.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Facilities\\Index.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Facilities\\Index.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Facilities\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T11:28:08.117Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DepartmenController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\DepartmenController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\DepartmenController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\DepartmenController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\DepartmenController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-18T11:29:05.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:10:24.05Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:10:25.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T21:28:44.966Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AdmissionController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\AdmissionController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\AdmissionController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\AdmissionController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\AdmissionController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T20:04:45.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Eproj\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Eproj\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-13T20:04:16.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Createcourses.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Course\\Createcourses.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Course\\Createcourses.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Course\\Createcourses.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Course\\Createcourses.cshtml",
+              "ViewState": "AgIAAGsBAAAAAAAAAADwv4ABAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T23:03:52.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "SearchStatus.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\SearchStatus.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admission\\SearchStatus.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\SearchStatus.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Admission\\SearchStatus.cshtml",
+              "ViewState": "AgIAAJYAAAAAAAAAAADwv7YAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:51:03.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "status.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\status.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\Admission\\status.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\Admission\\status.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\Admission\\status.cshtml",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAwwI8AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T21:07:36.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Eproj\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\hrrah\\Desktop\\Eproj\\Eproj\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Eproj\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-13T20:10:30.581Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

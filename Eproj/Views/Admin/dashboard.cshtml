@@ -1,0 +1,2194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ITM College</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-green: #f0fdf4;
+            --accent-green: #34d399;
+            --dark-color: #0f172a;
+            --light-color: #ffffff;
+            --border-color: #e2e8f0;
+            --gray-100: #f8fafc;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --sidebar-width: 280px;
+            --sidebar-collapsed: 80px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--gray-100);
+            color: var(--gray-900);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--light-color);
+            border-right: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+            .sidebar.collapsed {
+                width: var(--sidebar-collapsed);
+            }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+            .logo i {
+                font-size: 28px;
+            }
+
+        .sidebar.collapsed .logo span {
+            display: none;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--gray-600);
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+            .sidebar-toggle:hover {
+                background: var(--gray-100);
+                color: var(--primary-green);
+            }
+
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+
+            .sidebar-nav ul {
+                list-style: none;
+            }
+
+        .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--gray-600);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+            .nav-link:hover {
+                background: var(--light-green);
+                color: var(--primary-green);
+            }
+
+        .nav-item.active .nav-link {
+            background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+            color: var(--light-color);
+        }
+
+        .nav-link i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar.collapsed .nav-link span {
+            display: none;
+        }
+
+        .badge {
+            background: var(--primary-green);
+            color: var(--light-color);
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-left: auto;
+        }
+
+        .sidebar.collapsed .badge {
+            display: none;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 0 20px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .logout-btn:hover {
+                background: #fef2f2;
+                border-color: #ef4444;
+                color: #ef4444;
+            }
+
+        .sidebar.collapsed .logout-btn span {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .sidebar.collapsed + .main-content {
+            margin-left: var(--sidebar-collapsed);
+        }
+
+        /* Header */
+        .header {
+            background: var(--light-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 32px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+            .mobile-menu-toggle:hover {
+                background: var(--gray-100);
+            }
+
+        #pageTitle {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+            .search-box i {
+                position: absolute;
+                left: 12px;
+                color: var(--gray-400);
+                font-size: 16px;
+            }
+
+            .search-box input {
+                padding: 10px 12px 10px 40px;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                background: var(--gray-100);
+                font-size: 14px;
+                width: 300px;
+                transition: all 0.2s ease;
+            }
+
+                .search-box input:focus {
+                    outline: none;
+                    border-color: var(--primary-green);
+                    background: var(--light-color);
+                    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+                }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        /* Content */
+        .content {
+            padding: 32px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+            .content-section.active {
+                display: block;
+            }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--light-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s ease;
+        }
+
+            .stat-card:hover {
+                box-shadow: var(--shadow-md);
+                transform: translateY(-2px);
+            }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--light-color);
+        }
+
+            .stat-icon.students {
+                background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+            }
+
+            .stat-icon.departments {
+                background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            }
+
+            .stat-icon.courses {
+                background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            }
+
+            .stat-icon.faculty {
+                background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            }
+
+        .stat-content h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .stat-content p {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+        }
+
+        .dashboard-card {
+            background: var(--light-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+            .dashboard-card h3 {
+                font-size: 18px;
+                font-weight: 600;
+                margin-bottom: 16px;
+                color: var(--gray-900);
+            }
+
+        .recent-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .recent-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+            .recent-item:last-child {
+                border-bottom: none;
+            }
+
+            .recent-item h4 {
+                font-size: 14px;
+                font-weight: 500;
+                color: var(--gray-900);
+                margin-bottom: 4px;
+            }
+
+            .recent-item p {
+                font-size: 12px;
+                color: var(--gray-500);
+            }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: var(--gray-100);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+            .action-btn:hover {
+                background: var(--light-green);
+                border-color: var(--primary-green);
+                color: var(--primary-green);
+            }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+            .section-header h2 {
+                font-size: 24px;
+                font-weight: 600;
+                color: var(--gray-900);
+            }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--light-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: var(--shadow-md);
+            }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--border-color);
+        }
+
+            .btn-secondary:hover {
+                background: var(--gray-200);
+            }
+
+        .btn-success {
+            background: #10b981;
+            color: var(--light-color);
+        }
+
+            .btn-success:hover {
+                background: #059669;
+            }
+
+        .btn-danger {
+            background: #ef4444;
+            color: var(--light-color);
+        }
+
+            .btn-danger:hover {
+                background: #dc2626;
+            }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--light-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .data-table th,
+            .data-table td {
+                padding: 16px;
+                text-align: left;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .data-table th {
+                background: var(--gray-100);
+                font-weight: 600;
+                color: var(--gray-700);
+                font-size: 14px;
+            }
+
+            .data-table td {
+                color: var(--gray-600);
+                font-size: 14px;
+            }
+
+            .data-table tr:hover {
+                background: var(--gray-50);
+            }
+
+        .no-data {
+            text-align: center;
+            color: var(--gray-400);
+            font-style: italic;
+            padding: 40px 20px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--light-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+            .card:hover {
+                box-shadow: var(--shadow-md);
+                transform: translateY(-2px);
+            }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .card-content {
+            margin-bottom: 16px;
+        }
+
+            .card-content p {
+                color: var(--gray-600);
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 12px;
+            }
+
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        /* Status badges */
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 9998;
+            display: none;
+        }
+
+            .modal-overlay.active {
+                display: block;
+            }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--light-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-xl);
+            z-index: 9999;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: none;
+        }
+
+            .modal.active {
+                display: block;
+                animation: modalSlideIn 0.3s ease-out;
+            }
+
+
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 24px 0;
+            margin-bottom: 24px;
+        }
+
+            .modal-header h3 {
+                font-size: 20px;
+                font-weight: 600;
+                color: var(--gray-900);
+            }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray-400);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+            .close-btn:hover {
+                background: var(--gray-100);
+                color: var(--gray-600);
+            }
+
+        .modal-content {
+            padding: 0 24px 24px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 500;
+                color: var(--gray-700);
+                margin-bottom: 6px;
+                font-size: 14px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                font-size: 14px;
+                transition: all 0.2s ease;
+                background: var(--light-color);
+            }
+
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--primary-green);
+                    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+                }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 80px;
+            }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 24px;
+        }
+
+        /* Student Details */
+        .student-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .detail-group {
+            background: var(--gray-100);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+            .detail-group label {
+                font-weight: 500;
+                color: var(--gray-700);
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 4px;
+                display: block;
+            }
+
+            .detail-group span {
+                color: var(--gray-900);
+                font-size: 14px;
+            }
+
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ITM Admin</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active">
+                    <a href="#dashboard" class="nav-link" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#students" class="nav-link" data-section="students">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Students</span>
+                        <span class="badge" id="studentsBadge">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#departments" class="nav-link" data-section="departments">
+                        <i class="fas fa-building"></i>
+                        <span>Departments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#courses" class="nav-link" data-section="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#faculty" class="nav-link" data-section="faculty">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#fees" class="nav-link" data-section="fees">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Fee Structure</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search..." id="globalSearch">
+                </div>
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Admin" class="user-avatar">
+                    <span class="user-name" id="userName">Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon students">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon departments">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalDepartments">6</h3>
+                            <p>Departments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon courses">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCourses">19</h3>
+                            <p>Courses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon faculty">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalFaculty">150</h3>
+                            <p>Faculty Members</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Recent Applications</h3>
+                        <div id="recentApplications" class="recent-list">
+                            <p class="no-data">No applications yet</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" data-section="students">
+                                <i class="fas fa-plus"></i> Add Student
+                            </button>
+                            <button class="action-btn" data-section="departments">
+                                <i class="fas fa-building"></i> Add Department
+                            </button>
+                            <button class="action-btn" data-section="courses">
+                                <i class="fas fa-book"></i> Add Course
+                            </button>
+                            <button class="action-btn" data-section="faculty">
+                                <i class="fas fa-user-plus"></i> Add Faculty
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students-section" class="content-section">
+                <div class="section-header">
+                    <h2>Student Applications</h2>
+                    <button class="btn btn-primary" onclick="exportStudents()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Course</th>
+                                <th>Application Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">No student applications found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Departments Section -->
+            <section id="departments-section" class="content-section">
+                <div class="section-header">
+                    <h2>Departments Management</h2>
+                    <button class="btn btn-primary" onclick="showAddDepartmentModal()">
+                        <i class="fas fa-plus"></i> Add Department
+                    </button>
+                </div>
+
+                <div class="cards-grid" id="departmentsGrid">
+                    <!-- Departments will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses-section" class="content-section">
+                <div class="section-header">
+                    <h2>Courses Management</h2>
+                    <button class="btn btn-primary" onclick="showAddCourseModal()">
+                        <i class="fas fa-plus"></i> Add Course
+                    </button>
+                </div>
+
+                <div class="cards-grid" id="coursesGrid">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Faculty Section -->
+            <section id="faculty-section" class="content-section">
+                <div class="section-header">
+                    <h2>Faculty Management</h2>
+                    <button class="btn btn-primary" onclick="showAddFacultyModal()">
+                        <i class="fas fa-plus"></i> Add Faculty
+                    </button>
+                </div>
+
+                <div class="cards-grid" id="facultyGrid">
+                    <!-- Faculty will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Fee Structure Section -->
+            <section id="fees-section" class="content-section">
+                <div class="section-header">
+                    <h2>Fee Structure</h2>
+                    <button class="btn btn-primary" onclick="showAddFeeModal()">
+                        <i class="fas fa-plus"></i> Add Fee Structure
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="feesTable">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Level</th>
+                                <th>Annual Fee</th>
+                                <th>Admission Fee</th>
+                                <th>Lab Fee</th>
+                                <th>Total Fee</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feesTableBody">
+                            <!-- Fee structures will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- Add Department Modal -->
+    <div id="addDepartmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Department</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="departmentForm">
+                <div class="form-group">
+                    <label for="deptName">Department Name</label>
+                    <input type="text" id="deptName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="deptCode">Department Code</label>
+                    <input type="text" id="deptCode" name="code" required>
+                </div>
+                <div class="form-group">
+                    <label for="deptDescription">Description</label>
+                    <textarea id="deptDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="deptHead">Department Head</label>
+                    <input type="text" id="deptHead" name="head" required>
+                </div>
+                <div class="form-group">
+                    <label for="deptEstablished">Established Year</label>
+                    <input type="number" id="deptEstablished" name="established" min="1900" max="2024" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div id="addCourseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Course</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="courseForm">
+                <div class="form-group">
+                    <label for="courseName">Course Name</label>
+                    <input type="text" id="courseName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseCode">Course Code</label>
+                    <input type="text" id="courseCode" name="code" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDepartment">Department</label>
+                    <select id="courseDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="courseLevel">Course Level</label>
+                    <select id="courseLevel" name="level" required>
+                        <option value="">Select Level</option>
+                        <option value="Bachelor">Bachelor</option>
+                        <option value="Master">Master</option>
+                        <option value="PhD">PhD</option>
+                        <option value="Diploma">Diploma</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="courseDuration">Duration (Years)</label>
+                    <input type="number" id="courseDuration" name="duration" min="1" max="6" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseSeats">Total Seats</label>
+                    <input type="number" id="courseSeats" name="seats" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDescription">Description</label>
+                    <textarea id="courseDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Faculty Modal -->
+    <div id="addFacultyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Faculty</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="facultyForm">
+                <div class="form-group">
+                    <label for="facultyName">Full Name</label>
+                    <input type="text" id="facultyName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="facultyEmail">Email</label>
+                    <input type="email" id="facultyEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="facultyDepartment">Department</label>
+                    <select id="facultyDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="facultyDesignation">Designation</label>
+                    <select id="facultyDesignation" name="designation" required>
+                        <option value="">Select Designation</option>
+                        <option value="Professor">Professor</option>
+                        <option value="Associate Professor">Associate Professor</option>
+                        <option value="Assistant Professor">Assistant Professor</option>
+                        <option value="Lecturer">Lecturer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="facultyQualification">Qualification</label>
+                    <input type="text" id="facultyQualification" name="qualification" required>
+                </div>
+                <div class="form-group">
+                    <label for="facultyExperience">Experience (Years)</label>
+                    <input type="number" id="facultyExperience" name="experience" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="facultySpecialization">Specialization</label>
+                    <input type="text" id="facultySpecialization" name="specialization" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Faculty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Fee Structure Modal -->
+    <div id="addFeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Fee Structure</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="feeForm">
+                <div class="form-group">
+                    <label for="feeCourse">Course</label>
+                    <select id="feeCourse" name="course" required>
+                        <option value="">Select Course</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="feeAnnual">Annual Fee (PKR)</label>
+                    <input type="number" id="feeAnnual" name="annual" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="feeAdmission">Admission Fee (PKR)</label>
+                    <input type="number" id="feeAdmission" name="admission" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="feeLab">Lab Fee (PKR)</label>
+                    <input type="number" id="feeLab" name="lab" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="feeOther">Other Charges (PKR)</label>
+                    <input type="number" id="feeOther" name="other" min="0" value="0">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Fee Structure</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Student Modal -->
+    <div id="viewStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Student Application Details</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="studentDetails" class="student-details">
+                <!-- Student details will be loaded here -->
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+                <button type="button" class="btn btn-success" onclick="updateStudentStatus('approved')">Approve</button>
+                <button type="button" class="btn btn-danger" onclick="updateStudentStatus('rejected')">Reject</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+                // Global variables
+        let currentStudentId = null;
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        let departments = JSON.parse(localStorage.getItem('departments')) || [
+            {
+                id: 1,
+                name: 'Chemistry',
+                code: 'CHEM',
+                description: 'Leading research in organic, inorganic, and analytical chemistry',
+                head: 'Dr. Sarah Ahmed',
+                established: 1995
+            },
+            {
+                id: 2,
+                name: 'French',
+                code: 'FREN',
+                description: 'Comprehensive French language and literature programs',
+                head: 'Prof. Marie Dubois',
+                established: 1998
+            },
+            {
+                id: 3,
+                name: 'Economics',
+                code: 'ECON',
+                description: 'Advanced economics education with focus on theory and applications',
+                head: 'Dr. Zainab Khan',
+                established: 1992
+            },
+            {
+                id: 4,
+                name: 'Psychology',
+                code: 'PSYC',
+                description: 'Comprehensive psychology programs covering clinical and behavioral psychology',
+                head: 'Dr. Fatima Noor',
+                established: 2000
+            },
+            {
+                id: 5,
+                name: 'Geology',
+                code: 'GEOL',
+                description: 'Earth sciences education with emphasis on fieldwork and research',
+                head: 'Dr. Imran Shah',
+                established: 1990
+            },
+            {
+                id: 6,
+                name: 'Mathematics',
+                code: 'MATH',
+                description: 'Pure and applied mathematics with strong analytical foundations',
+                head: 'Dr. Nasir Ahmed',
+                established: 1988
+            }
+        ];
+
+        let courses = JSON.parse(localStorage.getItem('courses')) || [
+            {
+                id: 1,
+                name: 'B.Sc. Chemistry',
+                code: 'BSC-CHEM',
+                department: 'Chemistry',
+                level: 'Bachelor',
+                duration: 3,
+                seats: 60,
+                description: 'Comprehensive chemistry program covering organic, inorganic, and physical chemistry'
+            },
+            {
+                id: 2,
+                name: 'B.A. French',
+                code: 'BA-FREN',
+                department: 'French',
+                level: 'Bachelor',
+                duration: 3,
+                seats: 40,
+                description: 'Master the French language with focus on literature and culture'
+            },
+            {
+                id: 3,
+                name: 'B.A. Economics',
+                code: 'BA-ECON',
+                department: 'Economics',
+                level: 'Bachelor',
+                duration: 3,
+                seats: 80,
+                description: 'Study economic theory, policy analysis, and quantitative methods'
+            }
+        ];
+
+        let faculty = JSON.parse(localStorage.getItem('faculty')) || [
+            {
+                id: 1,
+                name: 'Dr. Sarah Ahmed',
+                email: 'sarah.ahmed@itm.edu',
+                department: 'Chemistry',
+                designation: 'Professor',
+                qualification: 'Ph.D. Chemistry',
+                experience: 15,
+                specialization: 'Organic Chemistry, Green Synthesis'
+            },
+            {
+                id: 2,
+                name: 'Prof. Marie Dubois',
+                email: 'marie.dubois@itm.edu',
+                department: 'French',
+                designation: 'Professor',
+                qualification: 'Ph.D. French Literature',
+                experience: 20,
+                specialization: 'French Literature, Cultural Studies'
+            }
+        ];
+
+        let feeStructures = JSON.parse(localStorage.getItem('feeStructures')) || [
+            {
+                id: 1,
+                course: 'B.Sc. Chemistry',
+                level: 'Bachelor',
+                annual: 120000,
+                admission: 15000,
+                lab: 8000,
+                other: 2000
+            },
+            {
+                id: 2,
+                course: 'B.A. French',
+                level: 'Bachelor',
+                annual: 110000,
+                admission: 12000,
+                lab: 0,
+                other: 2000
+            }
+        ];
+
+        // Check authentication
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('adminLoggedIn');
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'AdminLogin.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!checkAuth()) return;
+
+            initializeEventListeners();
+            loadDashboardData();
+            updateStats();
+            loadDepartments();
+            loadCourses();
+            loadFaculty();
+            loadFeeStructures();
+            populateDropdowns();
+        });
+
+        // Event listeners
+        function initializeEventListeners() {
+            // Sidebar navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.dataset.section;
+                    navigateToSection(section);
+                });
+
+            });
+
+            // Quick action buttons
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    navigateToSection(section);
+                });
+            });
+
+            // Sidebar toggle
+            document.getElementById('sidebarToggle').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('collapsed');
+            });
+
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('mobile-open');
+            });
+
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+
+            // Modal close events
+            document.getElementById('modalOverlay').addEventListener('click', closeModal);
+            document.querySelectorAll('.close-btn').forEach(btn => {
+                btn.addEventListener('click', closeModal);
+            });
+
+            // Form submissions
+            document.getElementById('departmentForm').addEventListener('submit', handleDepartmentSubmit);
+            document.getElementById('courseForm').addEventListener('submit', handleCourseSubmit);
+            document.getElementById('facultyForm').addEventListener('submit', handleFacultySubmit);
+            document.getElementById('feeForm').addEventListener('submit', handleFeeSubmit);
+
+            // Global search
+            document.getElementById('globalSearch').addEventListener('input', handleGlobalSearch);
+        }
+
+        // Navigation
+        function navigateToSection(section) {
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelector(`[data-section="${section}"]`).parentElement.classList.add('active');
+
+            // Show/hide content sections
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(`${section}-section`).classList.add('active');
+
+            // Update page title
+            const titles = {
+                dashboard: 'Dashboard',
+                students: 'Student Applications',
+                departments: 'Departments Management',
+                courses: 'Courses Management',
+                faculty: 'Faculty Management',
+                fees: 'Fee Structure'
+            };
+            document.getElementById('pageTitle').textContent = titles[section] || 'Dashboard';
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            const recentApplications = students.slice(-5).reverse();
+            const recentApplicationsHtml = recentApplications.length > 0
+                ? recentApplications.map(student => `
+                    <div class="recent-item">
+                        <h4>${student.name}</h4>
+                        <p>${student.course} - ${new Date(student.applicationDate).toLocaleDateString()}</p>
+                    </div>
+                `).join('')
+                : '<p class="no-data">No applications yet</p>';
+
+            document.getElementById('recentApplications').innerHTML = recentApplicationsHtml;
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('totalDepartments').textContent = departments.length;
+            document.getElementById('totalCourses').textContent = courses.length;
+            document.getElementById('totalFaculty').textContent = faculty.length;
+            document.getElementById('studentsBadge').textContent = students.length;
+        }
+
+        // Load students table
+        function loadStudents() {
+            const tbody = document.getElementById('studentsTableBody');
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-data">No student applications found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = students.map((student, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.email}</td>
+                    <td>${student.phone}</td>
+                    <td>${student.course}</td>
+                    <td>${new Date(student.applicationDate).toLocaleDateString()}</td>
+                    <td><span class="status-badge status-${student.status}">${student.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="viewStudent(${student.id})">View</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load departments
+        function loadDepartments() {
+            const grid = document.getElementById('departmentsGrid');
+            grid.innerHTML = departments.map(dept => `
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">${dept.name}</h3>
+                            <p class="card-subtitle">${dept.code}</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-primary" onclick="editDepartment(${dept.id})">Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteDepartment(${dept.id})">Delete</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>${dept.description}</p>
+                        <div class="card-meta">
+                            <span>Head: ${dept.head}</span>
+                            <span>Est. ${dept.established}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load courses
+        function loadCourses() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = courses.map(course => `
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">${course.name}</h3>
+                            <p class="card-subtitle">${course.code}</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-primary" onclick="editCourse(${course.id})">Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteCourse(${course.id})">Delete</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>${course.description}</p>
+                        <div class="card-meta">
+                            <span>${course.department}</span>
+                            <span>${course.level}</span>
+                            <span>${course.duration} years</span>
+                            <span>${course.seats} seats</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load faculty
+        function loadFaculty() {
+            const grid = document.getElementById('facultyGrid');
+            grid.innerHTML = faculty.map(member => `
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">${member.name}</h3>
+                            <p class="card-subtitle">${member.designation}</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-primary" onclick="editFaculty(${member.id})">Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteFaculty(${member.id})">Delete</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Department:</strong> ${member.department}</p>
+                        <p><strong>Email:</strong> ${member.email}</p>
+                        <p><strong>Specialization:</strong> ${member.specialization}</p>
+                        <div class="card-meta">
+                            <span>${member.qualification}</span>
+                            <span>${member.experience} years exp.</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load fee structures
+        function loadFeeStructures() {
+            const tbody = document.getElementById('feesTableBody');
+            if (feeStructures.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="no-data">No fee structures found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = feeStructures.map(fee => {
+                const total = fee.annual + fee.admission + fee.lab + fee.other;
+                return `
+                    <tr>
+                        <td>${fee.course}</td>
+                        <td>${fee.level}</td>
+                        <td>PKR ${fee.annual.toLocaleString()}</td>
+                        <td>PKR ${fee.admission.toLocaleString()}</td>
+                        <td>PKR ${fee.lab.toLocaleString()}</td>
+                        <td>PKR ${total.toLocaleString()}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="editFee(${fee.id})">Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteFee(${fee.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Populate dropdowns
+        function populateDropdowns() {
+            // Department dropdowns
+            const deptOptions = departments.map(dept => `<option value="${dept.name}">${dept.name}</option>`).join('');
+            document.getElementById('courseDepartment').innerHTML = '<option value="">Select Department</option>' + deptOptions;
+            document.getElementById('facultyDepartment').innerHTML = '<option value="">Select Department</option>' + deptOptions;
+
+            // Course dropdown for fees
+            const courseOptions = courses.map(course => `<option value="${course.name}">${course.name}</option>`).join('');
+            document.getElementById('feeCourse').innerHTML = '<option value="">Select Course</option>' + courseOptions;
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => modal.classList.remove('active'));
+            document.getElementById('modalOverlay').classList.remove('active');
+            // Reset forms
+            document.querySelectorAll('form').forEach(form => form.reset());
+        }
+
+        // Department functions
+        function showAddDepartmentModal() {
+            showModal('addDepartmentModal');
+        }
+
+        function handleDepartmentSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const department = {
+                id: Date.now(),
+                name: formData.get('name'),
+                code: formData.get('code'),
+                description: formData.get('description'),
+                head: formData.get('head'),
+                established: parseInt(formData.get('established'))
+            };
+
+            departments.push(department);
+            localStorage.setItem('departments', JSON.stringify(departments));
+            loadDepartments();
+            populateDropdowns();
+            updateStats();
+            closeModal();
+            showNotification('Department added successfully!', 'success');
+        }
+
+        function editDepartment(id) {
+            const dept = departments.find(d => d.id === id);
+            if (dept) {
+                document.getElementById('deptName').value = dept.name;
+                document.getElementById('deptCode').value = dept.code;
+                document.getElementById('deptDescription').value = dept.description;
+                document.getElementById('deptHead').value = dept.head;
+                document.getElementById('deptEstablished').value = dept.established;
+
+                // Change form submission to update
+                document.getElementById('departmentForm').onsubmit = function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    const index = departments.findIndex(d => d.id === id);
+                    departments[index] = {
+                        ...departments[index],
+                        name: formData.get('name'),
+                        code: formData.get('code'),
+                        description: formData.get('description'),
+                        head: formData.get('head'),
+                        established: parseInt(formData.get('established'))
+                    };
+                    localStorage.setItem('departments', JSON.stringify(departments));
+                    loadDepartments();
+                    populateDropdowns();
+                    closeModal();
+                    showNotification('Department updated successfully!', 'success');
+                    // Reset form submission
+                    document.getElementById('departmentForm').onsubmit = handleDepartmentSubmit;
+                };
+
+                showModal('addDepartmentModal');
+            }
+        }
+
+        function deleteDepartment(id) {
+            if (confirm('Are you sure you want to delete this department?')) {
+                departments = departments.filter(d => d.id !== id);
+                localStorage.setItem('departments', JSON.stringify(departments));
+                loadDepartments();
+                populateDropdowns();
+                updateStats();
+                showNotification('Department deleted successfully!', 'success');
+            }
+        }
+
+        // Course functions
+        function showAddCourseModal() {
+            showModal('addCourseModal');
+        }
+
+        function handleCourseSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const course = {
+                id: Date.now(),
+                name: formData.get('name'),
+                code: formData.get('code'),
+                department: formData.get('department'),
+                level: formData.get('level'),
+                duration: parseInt(formData.get('duration')),
+                seats: parseInt(formData.get('seats')),
+                description: formData.get('description')
+            };
+
+            courses.push(course);
+            localStorage.setItem('courses', JSON.stringify(courses));
+            loadCourses();
+            populateDropdowns();
+            updateStats();
+            closeModal();
+            showNotification('Course added successfully!', 'success');
+        }
+
+        function editCourse(id) {
+            const course = courses.find(c => c.id === id);
+            if (course) {
+                document.getElementById('courseName').value = course.name;
+                document.getElementById('courseCode').value = course.code;
+                document.getElementById('courseDepartment').value = course.department;
+                document.getElementById('courseLevel').value = course.level;
+                document.getElementById('courseDuration').value = course.duration;
+                document.getElementById('courseSeats').value = course.seats;
+                document.getElementById('courseDescription').value = course.description;
+
+                // Change form submission to update
+                document.getElementById('courseForm').onsubmit = function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    const index = courses.findIndex(c => c.id === id);
+                    courses[index] = {
+                        ...courses[index],
+                        name: formData.get('name'),
+                        code: formData.get('code'),
+                        department: formData.get('department'),
+                        level: formData.get('level'),
+                        duration: parseInt(formData.get('duration')),
+                        seats: parseInt(formData.get('seats')),
+                        description: formData.get('description')
+                    };
+                    localStorage.setItem('courses', JSON.stringify(courses));
+                    loadCourses();
+                    populateDropdowns();
+                    closeModal();
+                    showNotification('Course updated successfully!', 'success');
+                    // Reset form submission
+                    document.getElementById('courseForm').onsubmit = handleCourseSubmit;
+                };
+
+                showModal('addCourseModal');
+            }
+        }
+
+        function deleteCourse(id) {
+            if (confirm('Are you sure you want to delete this course?')) {
+                courses = courses.filter(c => c.id !== id);
+                localStorage.setItem('courses', JSON.stringify(courses));
+                loadCourses();
+                populateDropdowns();
+                updateStats();
+                showNotification('Course deleted successfully!', 'success');
+            }
+        }
+
+        // Faculty functions
+        function showAddFacultyModal() {
+            showModal('addFacultyModal');
+        }
+
+        function handleFacultySubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const member = {
+                id: Date.now(),
+                name: formData.get('name'),
+                email: formData.get('email'),
+                department: formData.get('department'),
+                designation: formData.get('designation'),
+                qualification: formData.get('qualification'),
+                experience: parseInt(formData.get('experience')),
+                specialization: formData.get('specialization')
+            };
+
+            faculty.push(member);
+            localStorage.setItem('faculty', JSON.stringify(faculty));
+            loadFaculty();
+            updateStats();
+            closeModal();
+            showNotification('Faculty member added successfully!', 'success');
+        }
+
+        function editFaculty(id) {
+            const member = faculty.find(f => f.id === id);
+            if (member) {
+                document.getElementById('facultyName').value = member.name;
+                document.getElementById('facultyEmail').value = member.email;
+                document.getElementById('facultyDepartment').value = member.department;
+                document.getElementById('facultyDesignation').value = member.designation;
+                document.getElementById('facultyQualification').value = member.qualification;
+                document.getElementById('facultyExperience').value = member.experience;
+                document.getElementById('facultySpecialization').value = member.specialization;
+
+                // Change form submission to update
+                document.getElementById('facultyForm').onsubmit = function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    const index = faculty.findIndex(f => f.id === id);
+                    faculty[index] = {
+                        ...faculty[index],
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        department: formData.get('department'),
+                        designation: formData.get('designation'),
+                        qualification: formData.get('qualification'),
+                        experience: parseInt(formData.get('experience')),
+                        specialization: formData.get('specialization')
+                    };
+                    localStorage.setItem('faculty', JSON.stringify(faculty));
+                    loadFaculty();
+                    closeModal();
+                    showNotification('Faculty member updated successfully!', 'success');
+                    // Reset form submission
+                    document.getElementById('facultyForm').onsubmit = handleFacultySubmit;
+                };
+
+                showModal('addFacultyModal');
+            }
+        }
+
+        function deleteFaculty(id) {
+            if (confirm('Are you sure you want to delete this faculty member?')) {
+                faculty = faculty.filter(f => f.id !== id);
+                localStorage.setItem('faculty', JSON.stringify(faculty));
+                loadFaculty();
+                updateStats();
+                showNotification('Faculty member deleted successfully!', 'success');
+            }
+        }
+
+        // Fee structure functions
+        function showAddFeeModal() {
+            showModal('addFeeModal');
+        }
+
+        function handleFeeSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const selectedCourse = courses.find(c => c.name === formData.get('course'));
+            const fee = {
+                id: Date.now(),
+                course: formData.get('course'),
+                level: selectedCourse ? selectedCourse.level : '',
+                annual: parseInt(formData.get('annual')),
+                admission: parseInt(formData.get('admission')),
+                lab: parseInt(formData.get('lab')),
+                other: parseInt(formData.get('other'))
+            };
+
+            feeStructures.push(fee);
+            localStorage.setItem('feeStructures', JSON.stringify(feeStructures));
+            loadFeeStructures();
+            closeModal();
+            showNotification('Fee structure added successfully!', 'success');
+        }
+
+        function editFee(id) {
+            const fee = feeStructures.find(f => f.id === id);
+            if (fee) {
+                document.getElementById('feeCourse').value = fee.course;
+                document.getElementById('feeAnnual').value = fee.annual;
+                document.getElementById('feeAdmission').value = fee.admission;
+                document.getElementById('feeLab').value = fee.lab;
+                document.getElementById('feeOther').value = fee.other;
+
+                // Change form submission to update
+                document.getElementById('feeForm').onsubmit = function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(e.target);
+                    const selectedCourse = courses.find(c => c.name === formData.get('course'));
+                    const index = feeStructures.findIndex(f => f.id === id);
+                    feeStructures[index] = {
+                        ...feeStructures[index],
+                        course: formData.get('course'),
+                        level: selectedCourse ? selectedCourse.level : '',
+                        annual: parseInt(formData.get('annual')),
+                        admission: parseInt(formData.get('admission')),
+                        lab: parseInt(formData.get('lab')),
+                        other: parseInt(formData.get('other'))
+                    };
+                    localStorage.setItem('feeStructures', JSON.stringify(feeStructures));
+                    loadFeeStructures();
+                    closeModal();
+                    showNotification('Fee structure updated successfully!', 'success');
+                    // Reset form submission
+                    document.getElementById('feeForm').onsubmit = handleFeeSubmit;
+                };
+
+                showModal('addFeeModal');
+            }
+        }
+
+        function deleteFee(id) {
+            if (confirm('Are you sure you want to delete this fee structure?')) {
+                feeStructures = feeStructures.filter(f => f.id !== id);
+                localStorage.setItem('feeStructures', JSON.stringify(feeStructures));
+                loadFeeStructures();
+                showNotification('Fee structure deleted successfully!', 'success');
+            }
+        }
+
+        // Student functions
+        function viewStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (student) {
+                currentStudentId = id;
+                const detailsHtml = `
+                    <div class="detail-group">
+                        <label>Full Name</label>
+                        <span>${student.name}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Email</label>
+                        <span>${student.email}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Phone</label>
+                        <span>${student.phone}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Date of Birth</label>
+                        <span>${student.dob || 'Not provided'}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Course Applied</label>
+                        <span>${student.course}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Application Date</label>
+                        <span>${new Date(student.applicationDate).toLocaleDateString()}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Address</label>
+                        <span>${student.address || 'Not provided'}</span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Status</label>
+                        <span class="status-badge status-${student.status}">${student.status}</span>
+                    </div>
+                `;
+
+                document.getElementById('studentDetails').innerHTML = detailsHtml;
+                showModal('viewStudentModal');
+            }
+        }
+
+        function updateStudentStatus(status) {
+            if (currentStudentId) {
+                const index = students.findIndex(s => s.id === currentStudentId);
+                if (index !== -1) {
+                    students[index].status = status;
+                    localStorage.setItem('students', JSON.stringify(students));
+                    loadStudents();
+                    closeModal();
+                    showNotification(`Application ${status} successfully!`, 'success');
+                }
+            }
+        }
+
+        function deleteStudent(id) {
+            if (confirm('Are you sure you want to delete this application?')) {
+                students = students.filter(s => s.id !== id);
+                localStorage.setItem('students', JSON.stringify(students));
+                loadStudents();
+                updateStats();
+                loadDashboardData();
+                showNotification('Application deleted successfully!', 'success');
+            }
+        }
+
+        // Export functions
+        function exportStudents() {
+            const csvContent = "data:text/csv;charset=utf-8,"
+                + "ID,Name,Email,Phone,Course,Application Date,Status\n"
+                + students.map(s => `${s.id},${s.name},${s.email},${s.phone},${s.course},${s.applicationDate},${s.status}`).join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "students.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Global search
+        function handleGlobalSearch(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            // Implementation depends on current section
+            // This is a basic example
+            console.log('Searching for:', searchTerm);
+        }
+
+        // Utility functions
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+            // Add notification styles if not already present
+            if (!document.querySelector('.notification-styles')) {
+                const style = document.createElement('style');
+                style.className = 'notification-styles';
+                style.innerHTML = `
+                    .notification {
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: white;
+                        padding: 16px 20px;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        z-index: 10000;
+                        animation: slideInRight 0.3s ease;
+                    }
+                    .notification-success { border-left: 4px solid #10b981; }
+                    .notification-error { border-left: 4px solid #ef4444; }
+                    .notification-success i { color: #10b981; }
+                    .notification-error i { color: #ef4444; }
+
+                `;
+                document.head.appendChild(style);
+            }
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('adminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                localStorage.removeItem('loginTime');
+                window.location.href = 'AdminLogin.html';
+            }
+        }
+
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            if (checkAuth()) {
+                updateStats();
+                loadDashboardData();
+
+                // Reload current section
+                const activeSection = document.querySelector('.content-section.active').id.replace('-section', '');
+                if (activeSection === 'students') {
+                    loadStudents();
+                }
+            }
+        }, 30000);
+
+        // Handle page visibility change
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && checkAuth()) {
+                // Reload data when page becomes visible
+                updateStats();
+                loadDashboardData();
+            }
+        });
+
+        // Initialize students table when navigating to students section
+        document.querySelector('[data-section="students"]').addEventListener('click', () => {
+            setTimeout(loadStudents, 100);
+        });
+
+        // Listen for storage events to sync data across tabs
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'students') {
+                students = JSON.parse(e.newValue) || [];
+                updateStats();
+                loadDashboardData();
+                if (document.querySelector('#students-section').classList.contains('active')) {
+                    loadStudents();
+                }
+            }
+        });
+
+        // Function to handle new student applications from the main site
+        function handleNewApplication(studentData) {
+            // This function will be called when a new application is submitted
+            const newStudent = {
+                id: Date.now(),
+                name: studentData.name,
+                email: studentData.email,
+                phone: studentData.phone,
+                dob: studentData.dob,
+                address: studentData.address,
+                course: studentData.course,
+                applicationDate: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            students.push(newStudent);
+            localStorage.setItem('students', JSON.stringify(students));
+            updateStats();
+            loadDashboardData();
+
+            // Show notification if on dashboard
+            if (document.querySelector('#dashboard-section').classList.contains('active')) {
+                showNotification('New application received!', 'success');
+            }
+        }
+
+        // Expose function globally for the application form
+        window.handleNewApplication = handleNewApplication;
+    </script>
+</body>
+</html>

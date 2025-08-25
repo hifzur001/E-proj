@@ -1,0 +1,665 @@
+﻿@{
+    ViewData["Title"] = "Campus Facilities - ITM College";
+    var facilities = new[]
+    {
+        new {
+            Name="Central Library",
+            Type="Library",
+            Img="https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            Desc="A vast collection of books, journals, and digital resources with collaborative study zones.",
+            Features = new[] { "50,000+ Books", "Digital Resources", "24/7 Access", "Study Rooms" },
+            Capacity = "500 Students",
+            Hours = "24/7",
+            Icon = "fas fa-book"
+        },
+        new {
+            Name="AI & Robotics Lab",
+            Type="Laboratory",
+            Img="https://images.pexels.com/photos/3913025/pexels-photo-3913025.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            Desc="State-of-the-art robotics kits, embedded systems, and compute clusters for AI research.",
+            Features = new[] { "Advanced Robotics", "AI Computing", "3D Printing", "IoT Devices" },
+            Capacity = "40 Students",
+            Hours = "8 AM - 10 PM",
+            Icon = "fas fa-robot"
+        },
+        new {
+            Name="Sports Complex",
+            Type="Recreation",
+            Img="https://images.pexels.com/photos/296302/pexels-photo-296302.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            Desc="Indoor and outdoor courts, a gymnasium, and a running track for overall wellbeing.",
+            Features = new[] { "Olympic Pool", "Basketball Court", "Fitness Center", "Running Track" },
+            Capacity = "200 Students",
+            Hours = "6 AM - 10 PM",
+            Icon = "fas fa-dumbbell"
+        },
+        new {
+            Name="Innovation Hub",
+            Type="Workspace",
+            Img="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            Desc="Collaborative workspace for startups, entrepreneurs, and innovative projects.",
+            Features = new[] { "Co-working Space", "Meeting Rooms", "Mentorship", "Funding Support" },
+            Capacity = "100 Students",
+            Hours = "24/7",
+            Icon = "fas fa-lightbulb"
+        },
+        new {
+            Name="Medical Center",
+            Type="Healthcare",
+            Img="https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            Desc="Comprehensive healthcare services with qualified medical professionals.",
+            Features = new[] { "Emergency Care", "General Medicine", "Counseling", "Pharmacy" },
+            Capacity = "24/7 Service",
+            Hours = "24/7",
+            Icon = "fas fa-heartbeat"
+        },
+        new {
+            Name="Cafeteria & Food Court",
+            Type="Dining",
+            Img="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200",
+            Desc="Multiple dining options with healthy, delicious meals and international cuisine.",
+            Features = new[] { "Multi-cuisine", "Healthy Options", "Vegan Menu", "24/7 Cafe" },
+            Capacity = "800 Students",
+            Hours = "6 AM - 11 PM",
+            Icon = "fas fa-utensils"
+        }
+    };
+}
+
+<style>
+    :root {
+        --primary-green: #22c55e;
+        --dark-green: #16a34a;
+        --light-green: #dcfce7;
+        --accent-green: #34d399;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --dark-color: #1f2937;
+        --light-color: #f8fafc;
+        --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .campus-btn {
+        background: transparent !important;
+        border: 2px solid white !important;
+        color: var(--primary-green) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+
+        .campus-btn:hover {
+            background: var(--primary-green) !important;
+            color: white !important;
+            border-color: var(--primary-green) !important;
+            transform: translateY(-3px) !important;
+            box-shadow: var(--shadow-heavy) !important;
+            animation: flip 0.8s ease forwards;
+        }
+    .facilities-hero {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .facilities-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .facilities-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .facility-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: var(--shadow-medium);
+        background: white;
+        height: 100%;
+    }
+
+        .facility-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+        }
+
+    .facility-image {
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .facility-card:hover .facility-image {
+        transform: scale(1.1);
+    }
+
+    .facility-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin: -30px auto 20px;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4);
+    }
+
+    .facility-type-badge {
+        background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+        color: white;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-green);
+            position: relative;
+            padding-left: 25px;
+        }
+
+            .feature-list li:before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: var(--success-color);
+                font-weight: bold;
+            }
+
+    .facility-info {
+        background: var(--light-green);
+        padding: 15px;
+        border-radius: 10px;
+        margin: 15px 0;
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--dark-color);
+    }
+
+    .info-value {
+        color: var(--primary-green);
+        font-weight: 500;
+    }
+
+    .btn-rounded {
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary-gradient {
+        background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+        color: white;
+    }
+
+        .btn-primary-gradient:hover {
+            background: linear-gradient(135deg, var(--dark-green), var(--accent-green));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+            color: white;
+        }
+
+    .btn-outline-gradient {
+        background: transparent;
+        border: 2px solid var(--primary-green);
+        color: var(--primary-green);
+    }
+
+        .btn-outline-gradient:hover {
+            background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+        }
+
+    .stats-section {
+        background: linear-gradient(135deg, var(--light-color), var(--light-green));
+        padding: 60px 0;
+        margin: 60px 0;
+        border-radius: 30px;
+    }
+
+    .stat-card {
+        text-align: center;
+        padding: 30px 20px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--shadow-medium);
+        transition: transform 0.3s ease;
+        border: 1px solid var(--light-green);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-label {
+        color: var(--dark-color);
+        font-weight: 500;
+        margin-top: 10px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 1rem;
+        position: relative;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+            border-radius: 2px;
+        }
+
+    .section-subtitle {
+        font-size: 1.2rem;
+        color: #6c757d;
+        margin-bottom: 3rem;
+        line-height: 1.6;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+        padding: 80px 0;
+    }
+
+    .btn-light-rounded {
+        background: white;
+        color: var(--primary-green);
+        border: 2px solid white;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-light-rounded:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+
+    .btn-outline-light-rounded {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-light-rounded:hover {
+            background: white;
+            color: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+</style>
+
+<!-- Hero Section with Swiper (Facilities) -->
+<section class="hero-section" id="home">
+    <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide">
+                <div class="hero-slide hero-slide-1">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10">
+                                <div class="hero-content">
+                                    <div class="hero-badge animate-text delay-1">
+                                        <span class="badge-text">🏢 World-Class Facilities</span>
+                                    </div>
+                                    <h1 class="hero-title animate-text delay-2">
+                                        Infrastructure Built for
+                                        <span class="text-highlight">Excellence</span>
+                                    </h1>
+                                    <p class="hero-subtitle animate-text delay-3">
+                                        Our campus offers modern classrooms, advanced laboratories,
+                                        and comfortable hostels to support academic and personal growth.
+                                    </p>
+                                    <div class="hero-buttons animate-text delay-4">
+                                        <a href="#campus-tour" class="btn apply-btn btn-lg me-3" data-aos="flip-up">
+                                            <i class="fas fa-map-marker-alt me-2"></i>Campus Tour
+                                        </a>
+                                        <a href="#library" class="btn explore-btn text-white btn-lg" data-aos="flip-up">
+                                            <i class="fas fa-book-reader me-2"></i>Central Library
+                                        </a>
+                                    </div>
+
+                                    <div class="hero-stats animate-text delay-5">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>20+</h4><small>Labs & Workshops</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>5+</h4><small>Auditoriums</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>2</h4><small>Sports Complexes</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>3</h4><small>Student Hostels</small></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide">
+                <div class="hero-slide hero-slide-2">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10">
+                                <div class="hero-content">
+                                    <div class="hero-badge animate-text delay-1"><span class="badge-text">🏛 Modern Learning Spaces</span></div>
+                                    <h1 class="hero-title animate-text delay-2">
+                                        Designed for
+                                        <span class="text-highlight">Collaboration</span>
+                                    </h1>
+                                    <p class="hero-subtitle animate-text delay-3">
+                                        Our facilities encourage interaction, group projects, and
+                                        hands-on learning with cutting-edge equipment and resources.
+                                    </p>
+                                    <div class="hero-buttons animate-text delay-4">
+                                        <a href="#smart-classrooms" class="btn research-btn btn-lg me-3" data-aos="fade-up"><i class="fas fa-tv me-2"></i>Smart Classrooms</a>
+                                        <a href="#it-center" class="btn campus-btn text-white btn-lg" data-aos="fade-up"><i class="fas fa-desktop me-2"></i>IT Centre</a>
+                                    </div>
+                                    <div class="hero-stats animate-text delay-5">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>50+</h4><small>Smart Boards</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>100+</h4><small>Computers</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>500+</h4><small>Study Seats</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>24/7</h4><small>Wi-Fi</small></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide">
+                <div class="hero-slide hero-slide-3">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-10">
+                                <div class="hero-content">
+                                    <div class="hero-badge animate-text delay-1"><span class="badge-text">⚽ Beyond Academics</span></div>
+                                    <h1 class="hero-title animate-text delay-2">
+                                        Facilities for
+                                        <span class="text-highlight">All-Round Growth</span>
+                                    </h1>
+                                    <p class="hero-subtitle animate-text delay-3">
+                                        From sports to cultural activities, our infrastructure supports
+                                        every aspect of student life on campus.
+                                    </p>
+                                    <div class="hero-buttons animate-text delay-4">
+                                        <a href="#sports" class="btn global-btn btn-lg me-3" data-aos="zoom-in"><i class="fas fa-futbol me-2"></i>Sports</a>
+                                        <a href="#hostels" class="btn text-white partners-btn btn-lg" data-aos="zoom-in"><i class="fas fa-bed me-2"></i>Hostels</a>
+                                    </div>
+                                    <div class="hero-stats animate-text delay-5">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>10+</h4><small>Sports Events</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>15+</h4><small>Cultural Clubs</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>5+</h4><small>Annual Fests</small></div></div>
+                                            <div class="col-md-3 col-6"><div class="stat-mini"><h4>100%</h4><small>Student Participation</small></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+    <div class="scroll-indicator"><div class="scroll-arrow"></div></div>
+</section>
+
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Modern Facilities</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card">
+                    <div class="stat-number">50K</div>
+                    <div class="stat-label">Sq Ft Campus</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Access Available</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Wi-Fi Coverage</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" data-aos="fade-up">Our Premium Facilities</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Discover our comprehensive range of facilities designed to support your academic excellence and personal growth.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var f in facilities)
+            {
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="@((Array.IndexOf(facilities, f) + 1) * 100)">
+                    <div class="facility-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="@f.Img" class="card-img-top facility-image" alt="@f.Name">
+                            <div class="position-absolute top-0 end-0 m-3">
+                                <span class="facility-type-badge">@f.Type</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon">
+                                <i class="@f.Icon"></i>
+                            </div>
+
+                            <h5 class="card-title mb-3 fw-bold">@f.Name</h5>
+                            <p class="text-muted mb-4">@f.Desc</p>
+
+                            <div class="facility-info">
+                                <div class="info-item">
+                                    <span class="info-label">Capacity:</span>
+                                    <span class="info-value">@f.Capacity</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Hours:</span>
+                                    <span class="info-value">@f.Hours</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <h6 class="fw-bold mb-3">Key Features:</h6>
+                                <ul class="feature-list">
+                                    @foreach (var feature in f.Features)
+                                    {
+                                        <li>@feature</li>
+                                    }
+                                </ul>
+                            </div>
+
+                            <div class="mt-4 d-grid gap-2">
+                                <a href="#" class="btn btn-primary-gradient btn-rounded">
+                                    <i class="fas fa-images me-2"></i>View Gallery
+                                </a>
+                                <a href="#" class="btn btn-outline-gradient btn-rounded">
+                                    <i class="fas fa-calendar-alt me-2"></i>Book Visit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h3 class="text-white mb-4" data-aos="fade-up">Ready to Experience Our Campus?</h3>
+                <p class="text-white-50 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    Schedule a personalized campus tour and see our world-class facilities firsthand.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-3" data-aos="fade-up" data-aos-delay="200">
+                    <a href="/Campus/Tour" class="btn btn-light-rounded px-4">
+                        <i class="fas fa-map-marker-alt me-2"></i>Schedule Campus Tour
+                    </a>
+                    <a href="/Contact" class="btn btn-outline-light-rounded px-4">
+                        <i class="fas fa-phone me-2"></i>Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS if available
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    easing: 'ease-in-out',
+                    once: true,
+                    offset: 100
+                });
+            }
+
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add loading animation for images
+            const images = document.querySelectorAll('.facility-image');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,1305 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Directory - Education Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-green: #f8fafc;
+            --accent-green: #34d399;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #0f172a;
+            --muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow-1: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-2: 0 8px 24px rgba(2,6,23,0.08);
+            --shadow-3: 0 16px 40px rgba(2,6,23,0.12);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.3);
+            z-index: 2;
+        }
+
+        .hero-content {
+            z-index: 3;
+            color: white;
+        }
+
+        .text-gradient {
+            background: linear-gradient(45deg, var(--accent-green), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-5px);
+                background: rgba(255,255,255,0.15);
+            }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent-green);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Search and Filter Section */
+        .search-filter-section {
+            background: linear-gradient(180deg, var(--light-green) 0%, var(--card-bg) 100%);
+            padding: 3rem 0;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            border-radius: 50px;
+            border: 2px solid var(--border);
+            padding: 1rem 3rem 1rem 1.5rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+            .search-input:focus {
+                border-color: var(--primary-green);
+                box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25);
+            }
+
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 1.2rem;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .filter-chip {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .filter-chip:hover, .filter-chip.active {
+                background: var(--primary-green);
+                color: white;
+                border-color: var(--primary-green);
+                transform: translateY(-2px);
+            }
+
+        /* Faculty Directory */
+        .faculty-directory {
+            background: linear-gradient(180deg, var(--card-bg) 0%, var(--light-green) 100%);
+            padding: 5rem 0;
+        }
+
+        .category-section {
+            margin-bottom: 5rem;
+        }
+
+        .category-divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+            border-radius: 2px;
+            margin: 1rem auto;
+        }
+
+        /* Faculty Cards */
+        .faculty-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border);
+            position: relative;
+            height: 100%;
+        }
+
+            .faculty-card:hover {
+                transform: translateY(-10px) scale(1.02);
+                box-shadow: var(--shadow-3);
+                border-color: var(--primary-green);
+            }
+
+        .faculty-card-header {
+            position: relative;
+            padding: 2rem 2rem 1rem;
+            background: linear-gradient(135deg, var(--light-green) 0%, #ffffff 100%);
+            text-align: center;
+        }
+
+        .faculty-image-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+
+        .faculty-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--card-bg);
+            box-shadow: var(--shadow-2);
+            transition: transform 0.3s ease;
+        }
+
+        .faculty-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .faculty-card:hover .faculty-overlay {
+            opacity: 1;
+        }
+
+        .faculty-card:hover .faculty-image {
+            transform: scale(1.1);
+        }
+
+        .faculty-social {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            background: var(--card-bg);
+            color: var(--dark-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+            .social-link:hover {
+                background: var(--primary-green);
+                color: var(--card-bg);
+                transform: scale(1.1);
+            }
+
+        .faculty-card-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .faculty-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .faculty-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+            color: var(--primary-green);
+        }
+
+        .faculty-department {
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        .faculty-bio {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .expertise-title, .programs-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--dark-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .expertise-tags, .programs-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .expertise-tag {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            color: var(--dark-green);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid var(--accent-green);
+        }
+
+        .program-badge {
+            color: var(--card-bg);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bg-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green)) !important;
+        }
+
+        .bg-success {
+            background: linear-gradient(135deg, var(--success-color), var(--accent-green)) !important;
+        }
+
+        .bg-warning {
+            background: linear-gradient(135deg, var(--warning-color), #fbbf24) !important;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-2);
+            }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-outline-primary:hover {
+                background: var(--primary-green);
+                border-color: var(--primary-green);
+                transform: translateY(-2px);
+            }
+
+        /* Responsive Design */
+       
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <!-- Hero Section with Swiper (Faculty) -->
+    <section class="hero-section" id="home">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-1">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1">
+                                            <span class="badge-text">👨‍🏫 Experienced Faculty</span>
+                                        </div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Learn from
+                                            <span class="text-highlight">Expert Mentors</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Our faculty members bring years of academic and industry experience,
+                                            dedicated to guiding students towards excellence.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#faculty-directory" class="btn apply-btn btn-lg me-3" data-aos="flip-up">
+                                                <i class="fas fa-users me-2"></i>Faculty Directory
+                                            </a>
+                                            <a href="#departments" class="btn explore-btn text-white btn-lg" data-aos="flip-up">
+                                                <i class="fas fa-university me-2"></i>Departments
+                                            </a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>200+</h4><small>Faculty Members</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>50%</h4><small>PhD Holders</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>20+</h4><small>Years Avg. Experience</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>100+</h4><small>Industry Experts</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-2">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1"><span class="badge-text">📖 Academic Excellence</span></div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Dedicated to
+                                            <span class="text-highlight">Student Success</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Our faculty provides personalized mentorship, innovative teaching methods,
+                                            and continuous support for academic growth.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#mentorship" class="btn research-btn btn-lg me-3" data-aos="fade-up"><i class="fas fa-chalkboard-teacher me-2"></i>Mentorship</a>
+                                            <a href="#research" class="btn campus-btn text-white btn-lg" data-aos="fade-up"><i class="fas fa-flask me-2"></i>Research Guidance</a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>5000+</h4><small>Students Mentored</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>300+</h4><small>Research Papers</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>50+</h4><small>Patents Filed</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>100+</h4><small>International Journals</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-3">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1"><span class="badge-text">🌍 Global Exposure</span></div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Faculty with
+                                            <span class="text-highlight">International Experience</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Many of our faculty members have taught and researched at top global universities,
+                                            bringing international perspectives to our classrooms.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#collaborations" class="btn global-btn btn-lg me-3" data-aos="zoom-in"><i class="fas fa-handshake me-2"></i>Collaborations</a>
+                                            <a href="#seminars" class="btn text-white partners-btn btn-lg" data-aos="zoom-in"><i class="fas fa-globe me-2"></i>Workshops & Seminars</a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>30+</h4><small>International MoUs</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>100+</h4><small>Global Seminars</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>50+</h4><small>Visiting Professors</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>20+</h4><small>Exchange Programs</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="scroll-indicator"><div class="scroll-arrow"></div></div>
+    </section>
+
+
+    <!-- SEARCH AND FILTER SECTION -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="search-box" data-aos="fade-up">
+                        <input type="text" class="form-control search-input" id="facultySearch"
+                               placeholder="Search faculty by name, department, or expertise...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="filter-chips" data-aos="fade-up" data-aos-delay="100">
+                        <button class="filter-chip active" data-filter="all">All Faculty</button>
+                        <button class="filter-chip" data-filter="chemistry">Chemistry</button>
+                        <button class="filter-chip" data-filter="french">French</button>
+                        <button class="filter-chip" data-filter="economics">Economics</button>
+                        <button class="filter-chip" data-filter="psychology">Psychology</button>
+                        <button class="filter-chip" data-filter="geology">Geology</button>
+                        <button class="filter-chip" data-filter="mathematics">Mathematics</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACULTY DIRECTORY -->
+    <section class="faculty-directory" id="faculty-directory">
+        <div class="container">
+            <!-- Chemistry Department -->
+            <div class="category-section" data-department="chemistry">
+                <div class="category-header text-center mb-5">
+                    <div class="category-icon mb-3">
+                        <i class="fas fa-flask fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="category-title">Chemistry Department</h2>
+                    <p class="category-description">Leaders in chemical sciences, research, and innovation.</p>
+                    <div class="category-divider"></div>
+                </div>
+
+                <div class="row g-4" id="chemistry-faculty">
+                    <!-- Dr. Sarah Ahmed - Chemistry -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Sarah Ahmed" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Sarah Ahmed</h5>
+                                <p class="faculty-title">Professor & Head of Department</p>
+                                <p class="faculty-department">Department of Chemistry</p>
+                                <p class="faculty-bio">Dr. Ahmed specializes in organic chemistry and sustainable synthesis. She has 15+ years of research experience.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Organic Chemistry</span>
+                                        <span class="expertise-tag">Green Synthesis</span>
+                                        <span class="expertise-tag">Medicinal Chemistry</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Chemistry</span>
+                                        <span class="program-badge bg-success">M.Sc Chemistry</span>
+                                        <span class="program-badge bg-warning">PhD Chemistry</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Muhammad Hassan - Chemistry -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Muhammad Hassan" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Muhammad Hassan</h5>
+                                <p class="faculty-title">Associate Professor</p>
+                                <p class="faculty-department">Department of Chemistry</p>
+                                <p class="faculty-bio">Expert in analytical chemistry with focus on environmental analysis and spectroscopic techniques.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Analytical Chemistry</span>
+                                        <span class="expertise-tag">Spectroscopy</span>
+                                        <span class="expertise-tag">Environmental Analysis</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Chemistry</span>
+                                        <span class="program-badge bg-success">M.Sc Chemistry</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- French Language Department -->
+            <div class="category-section" data-department="french">
+                <div class="category-header text-center mb-5">
+                    <div class="category-icon mb-3">
+                        <i class="fas fa-language fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="category-title">French Language Department</h2>
+                    <p class="category-description">Excellence in French language education and cultural studies.</p>
+                    <div class="category-divider"></div>
+                </div>
+
+                <div class="row g-4" id="french-faculty">
+                    <!-- Prof. Marie Dubois - French -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face"
+                                         alt="Prof. Marie Dubois" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Prof. Marie Dubois</h5>
+                                <p class="faculty-title">Professor & Head of Department</p>
+                                <p class="faculty-department">Department of French</p>
+                                <p class="faculty-bio">Native French speaker with expertise in French literature and cultural studies. 20+ years teaching experience.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">French Literature</span>
+                                        <span class="expertise-tag">Cultural Studies</span>
+                                        <span class="expertise-tag">Language Pedagogy</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.A French</span>
+                                        <span class="program-badge bg-success">M.A French</span>
+                                        <span class="program-badge bg-warning">Diploma French</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Ahmed Farooque - French -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Ahmed Farooque" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Ahmed Farooque</h5>
+                                <p class="faculty-title">Assistant Professor</p>
+                                <p class="faculty-department">Department of French</p>
+                                <p class="faculty-bio">Specializes in French linguistics and translation studies with PhD from Sorbonne University, Paris.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">French Linguistics</span>
+                                        <span class="expertise-tag">Translation Studies</span>
+                                        <span class="expertise-tag">Phonetics</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.A French</span>
+                                        <span class="program-badge bg-success">M.A French</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Economics Department -->
+            <div class="category-section" data-department="economics">
+                <div class="category-header text-center mb-5">
+                    <div class="category-icon mb-3">
+                        <i class="fas fa-chart-line fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="category-title">Economics Department</h2>
+                    <p class="category-description">Excellence in economic theory, policy analysis, and research.</p>
+                    <div class="category-divider"></div>
+                </div>
+
+                <div class="row g-4" id="economics-faculty">
+                    <!-- Dr. Zainab Khan - Economics -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Zainab Khan" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Zainab Khan</h5>
+                                <p class="faculty-title">Professor & Head of Department</p>
+                                <p class="faculty-department">Department of Economics</p>
+                                <p class="faculty-bio">Expert in macroeconomic policy and development economics with extensive research in emerging markets.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Macroeconomics</span>
+                                        <span class="expertise-tag">Development Economics</span>
+                                        <span class="expertise-tag">Policy Analysis</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.A Economics</span>
+                                        <span class="program-badge bg-success">M.A Economics</span>
+                                        <span class="program-badge bg-warning">PhD Economics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Tariq Mahmood - Economics -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Tariq Mahmood" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Tariq Mahmood</h5>
+                                <p class="faculty-title">Associate Professor</p>
+                                <p class="faculty-department">Department of Economics</p>
+                                <p class="faculty-bio">Specializes in econometrics and financial economics with focus on market analysis and forecasting.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Econometrics</span>
+                                        <span class="expertise-tag">Financial Economics</span>
+                                        <span class="expertise-tag">Market Analysis</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.A Economics</span>
+                                        <span class="program-badge bg-success">M.A Economics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Psychology Department -->
+            <div class="category-section" data-department="psychology">
+                <div class="category-header text-center mb-5">
+                    <div class="category-icon mb-3">
+                        <i class="fas fa-brain fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="category-title">Psychology Department</h2>
+                    <p class="category-description">Understanding human behavior and mental processes through research and practice.</p>
+                    <div class="category-divider"></div>
+                </div>
+
+                <div class="row g-4" id="psychology-faculty">
+                    <!-- Dr. Fatima Noor - Psychology -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Fatima Noor" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Fatima Noor</h5>
+                                <p class="faculty-title">Professor & Head of Department</p>
+                                <p class="faculty-department">Department of Psychology</p>
+                                <p class="faculty-bio">Clinical psychologist with expertise in cognitive behavioral therapy and mental health research.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Clinical Psychology</span>
+                                        <span class="expertise-tag">CBT</span>
+                                        <span class="expertise-tag">Mental Health</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.A Psychology</span>
+                                        <span class="program-badge bg-success">M.A Psychology</span>
+                                        <span class="program-badge bg-warning">PhD Psychology</span>
+                                        <span class="program-badge bg-primary">Diploma Applied Psychology</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Usman Ali - Psychology -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Usman Ali" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Usman Ali</h5>
+                                <p class="faculty-title">Associate Professor</p>
+                                <p class="faculty-department">Department of Psychology</p>
+                                <p class="faculty-bio">Expert in developmental psychology and educational psychology with focus on child development.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Developmental Psychology</span>
+                                        <span class="expertise-tag">Educational Psychology</span>
+                                        <span class="expertise-tag">Child Development</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.A Psychology</span>
+                                        <span class="program-badge bg-success">M.A Psychology</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geology Department -->
+            <div class="category-section" data-department="geology">
+                <div class="category-header text-center mb-5">
+                    <div class="category-icon mb-3">
+                        <i class="fas fa-mountain fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="category-title">Geology Department</h2>
+                    <p class="category-description">Exploring Earth's structure, processes, and natural resources.</p>
+                    <div class="category-divider"></div>
+                </div>
+
+                <div class="row g-4" id="geology-faculty">
+                    <!-- Dr. Imran Shah - Geology -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Imran Shah" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Imran Shah</h5>
+                                <p class="faculty-title">Professor & Head of Department</p>
+                                <p class="faculty-department">Department of Geology</p>
+                                <p class="faculty-bio">Expert in structural geology and petroleum geology with extensive field research experience.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Structural Geology</span>
+                                        <span class="expertise-tag">Petroleum Geology</span>
+                                        <span class="expertise-tag">Sedimentology</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Geology</span>
+                                        <span class="program-badge bg-success">M.Sc Geology</span>
+                                        <span class="program-badge bg-warning">PhD Geology</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Ayesha Qureshi - Geology -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Ayesha Qureshi" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Ayesha Qureshi</h5>
+                                <p class="faculty-title">Assistant Professor</p>
+                                <p class="faculty-department">Department of Geology</p>
+                                <p class="faculty-bio">Specializes in environmental geology and hydrogeology with focus on groundwater resources.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Environmental Geology</span>
+                                        <span class="expertise-tag">Hydrogeology</span>
+                                        <span class="expertise-tag">GIS Mapping</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Geology</span>
+                                        <span class="program-badge bg-success">M.Sc Geology</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematics Department -->
+            <div class="category-section" data-department="mathematics">
+                <div class="category-header text-center mb-5">
+                    <div class="category-icon mb-3">
+                        <i class="fas fa-calculator fa-3x text-primary"></i>
+                    </div>
+                    <h2 class="category-title">Mathematics Department</h2>
+                    <p class="category-description">Excellence in pure and applied mathematics education and research.</p>
+                    <div class="category-divider"></div>
+                </div>
+
+                <div class="row g-4" id="mathematics-faculty">
+                    <!-- Dr. Nasir Ahmed - Mathematics -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Nasir Ahmed" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Nasir Ahmed</h5>
+                                <p class="faculty-title">Professor & Head of Department</p>
+                                <p class="faculty-department">Department of Mathematics</p>
+                                <p class="faculty-bio">Expert in applied mathematics and numerical analysis with focus on computational methods.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Applied Mathematics</span>
+                                        <span class="expertise-tag">Numerical Analysis</span>
+                                        <span class="expertise-tag">Computational Methods</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Mathematics</span>
+                                        <span class="program-badge bg-success">M.Sc Mathematics</span>
+                                        <span class="program-badge bg-warning">PhD Mathematics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dr. Rabia Iqbal - Mathematics -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=150&h=150&fit=crop&crop=face"
+                                         alt="Dr. Rabia Iqbal" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Dr. Rabia Iqbal</h5>
+                                <p class="faculty-title">Associate Professor</p>
+                                <p class="faculty-department">Department of Mathematics</p>
+                                <p class="faculty-bio">Specializes in pure mathematics with research in abstract algebra and mathematical logic.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Abstract Algebra</span>
+                                        <span class="expertise-tag">Mathematical Logic</span>
+                                        <span class="expertise-tag">Number Theory</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Mathematics</span>
+                                        <span class="program-badge bg-success">M.Sc Mathematics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prof. Khalid Rehman - Mathematics -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="faculty-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="faculty-card-header">
+                                <div class="faculty-image-container">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&h=150&fit=crop&crop=face"
+                                         alt="Prof. Khalid Rehman" class="faculty-image" />
+                                    <div class="faculty-overlay">
+                                        <div class="faculty-social">
+                                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="faculty-card-body">
+                                <h5 class="faculty-name">Prof. Khalid Rehman</h5>
+                                <p class="faculty-title">Professor</p>
+                                <p class="faculty-department">Department of Mathematics</p>
+                                <p class="faculty-bio">Expert in statistics and probability theory with applications in data science and research methodology.</p>
+                                <div class="faculty-expertise mb-3">
+                                    <h6 class="expertise-title">Areas of Expertise</h6>
+                                    <div class="expertise-tags">
+                                        <span class="expertise-tag">Statistics</span>
+                                        <span class="expertise-tag">Probability Theory</span>
+                                        <span class="expertise-tag">Data Science</span>
+                                    </div>
+                                </div>
+                                <div class="faculty-programs">
+                                    <h6 class="programs-title">Programs</h6>
+                                    <div class="programs-list">
+                                        <span class="program-badge bg-primary">B.Sc Mathematics</span>
+                                        <span class="program-badge bg-success">M.Sc Mathematics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results d-none" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No Faculty Found</h3>
+                <p>Try adjusting your search criteria or filters to find faculty members.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Search and Filter Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('facultySearch');
+            const filterChips = document.querySelectorAll('.filter-chip');
+            const facultyCards = document.querySelectorAll('.faculty-card');
+            const categorySections = document.querySelectorAll('.category-section');
+            const noResults = document.getElementById('noResults');
+
+            let currentFilter = 'all';
+
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                filterFaculty(searchTerm, currentFilter);
+            });
+
+            // Filter functionality
+            filterChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    // Update active filter chip
+                    filterChips.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+
+                    currentFilter = this.getAttribute('data-filter');
+                    const searchTerm = searchInput.value.toLowerCase().trim();
+                    filterFaculty(searchTerm, currentFilter);
+                });
+            });
+
+            function filterFaculty(searchTerm, filter) {
+                let visibleCount = 0;
+
+                // Hide all category sections first
+                categorySections.forEach(section => {
+                    section.style.display = 'none';
+                });
+
+                // Show relevant sections based on filter
+                if (filter === 'all') {
+                    categorySections.forEach(section => {
+                        section.style.display = 'block';
+                    });
+                } else {
+                    const targetSection = document.querySelector(`[data-department="${filter}"]`);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                    }
+                }
+
+                // Filter faculty cards
+                facultyCards.forEach(card => {
+                    const facultyName = card.querySelector('.faculty-name').textContent.toLowerCase();
+                    const facultyTitle = card.querySelector('.faculty-title').textContent.toLowerCase();
+                    const facultyDept = card.querySelector('.faculty-department').textContent.toLowerCase();
+                    const expertiseTags = Array.from(card.querySelectorAll('.expertise-tag'))
+                        .map(tag => tag.textContent.toLowerCase()).join(' ');
+
+                    const parentSection = card.closest('.category-section');
+                    const department = parentSection ? parentSection.getAttribute('data-department') : '';
+
+                    const matchesSearch = searchTerm === '' ||
+                        facultyName.includes(searchTerm) ||
+                        facultyTitle.includes(searchTerm) ||
+                        facultyDept.includes(searchTerm) ||
+                        expertiseTags.includes(searchTerm);
+
+                    const matchesFilter = filter === 'all' || department === filter;
+
+                    if (matchesSearch && matchesFilter && parentSection.style.display !== 'none') {
+                        card.style.display = 'block';
+                        card.classList.remove('fade-out');
+                        card.classList.add('fade-in');
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.remove('fade-in');
+                        card.classList.add('fade-out');
+                    }
+                });
+
+                // Show/hide no results message
+                if (visibleCount === 0) {
+                    noResults.classList.remove('d-none');
+                } else {
+                    noResults.classList.add('d-none');
+                }
+
+                // Hide empty sections
+                categorySections.forEach(section => {
+                    const visibleCards = section.querySelectorAll('.faculty-card[style*="display: block"], .faculty-card:not([style*="display: none"])');
+                    if (visibleCards.length === 0 && section.style.display !== 'none') {
+                        section.style.display = 'none';
+                    }
+                });
+            }
+
+            // Social media interactions
+            document.querySelectorAll('.social-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Add your social media link logic here
+                    console.log('Social link clicked');
+                });
+            });
+
+            // Card hover effects
+            facultyCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.querySelector('.faculty-image').style.transform = 'scale(1.1)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.querySelector('.faculty-image').style.transform = 'scale(1)';
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add loading effect for images
+            document.querySelectorAll('.faculty-image').forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+
+                img.addEventListener('error', function() {
+                    this.src = 'https://via.placeholder.com/150x150/22c55e/ffffff?text=Faculty';
+                });
+            });
+        });
+
+        // Performance optimization - Intersection Observer for lazy loading
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.style.transition = 'opacity 0.3s ease';
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.faculty-image').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>

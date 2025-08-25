@@ -1,0 +1,1926 @@
+﻿@{
+    ViewData["Title"] = "All Departments";
+
+    // Sample departments data with proper image URLs and expanded content
+    var sampleDepartments = new List<dynamic>
+    {
+    new {
+    Name = "Computer Science & Engineering",
+    Description = "Leading department in software development, artificial intelligence, and computer systems design. Our comprehensive curriculum covers programming languages, data structures, algorithms, software engineering, database systems, computer networks, and emerging technologies like machine learning and blockchain.",
+    Category = "Engineering",
+    Established = "1995",
+    Faculty = "45+ Faculty",
+    Labs = "12 Labs",
+    Research = "AI, Machine Learning, Data Science, Cybersecurity, Cloud Computing, IoT, Blockchain Technology",
+    Placements = "95%",
+    TopRecruiters = "Google, Microsoft, Amazon, TCS, Infosys, Wipro, Accenture, IBM, Oracle, Adobe",
+    Code = "cse",
+    Image = "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "State-of-the-art computer labs, Industry partnerships, Research publications, International collaborations",
+    Achievements = "Best Department Award 2023, 100+ Research Papers Published, 50+ Patents Filed"
+    },
+    new {
+    Name = "Mechanical Engineering",
+    Description = "Comprehensive mechanical engineering program with focus on design, manufacturing, and automation. Students learn thermodynamics, fluid mechanics, machine design, manufacturing processes, robotics, and advanced materials. The department emphasizes hands-on learning through extensive laboratory work and industry projects.",
+    Category = "Engineering",
+    Established = "1990",
+    Faculty = "38+ Faculty",
+    Labs = "10 Labs",
+    Research = "Robotics, Manufacturing, Thermal Engineering, Automotive Technology, Renewable Energy Systems",
+    Placements = "92%",
+    TopRecruiters = "Tata Motors, Mahindra, L&T, BHEL, Bosch, Maruti Suzuki, Hero MotoCorp, Bajaj Auto",
+    Code = "mech",
+    Image = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "Advanced manufacturing lab, CAD/CAM facilities, Industry tie-ups, International exchange programs",
+    Achievements = "Excellence in Engineering Education 2022, 80+ Industry Projects, NAAC A+ Accreditation"
+    },
+    new {
+    Name = "Civil Engineering",
+    Description = "Infrastructure development, construction management, and sustainable building practices. Our curriculum covers structural engineering, geotechnical engineering, transportation engineering, environmental engineering, and construction project management. Students gain practical experience through site visits and real-world projects.",
+    Category = "Engineering",
+    Established = "1988",
+    Faculty = "35+ Faculty",
+    Labs = "8 Labs",
+    Research = "Structural Engineering, Environmental Engineering, Transportation, Smart Cities, Green Building Technology",
+    Placements = "88%",
+    TopRecruiters = "L&T, DLF, Godrej Properties, NBCC, Shapoorji Pallonji, Hindustan Construction Company",
+    Code = "civil",
+    Image = "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "Modern testing laboratories, Structural analysis software, Government project collaborations",
+    Achievements = "Best Infrastructure Department 2023, 60+ Government Projects, Sustainable Design Awards"
+    },
+    new {
+    Name = "Electrical & Electronics Engineering",
+    Description = "Power systems, electronics design, and electrical infrastructure development. The program covers electrical machines, power electronics, control systems, digital signal processing, embedded systems, and renewable energy technologies. Students work on cutting-edge projects in smart grids and IoT applications.",
+    Category = "Engineering",
+    Established = "1992",
+    Faculty = "40+ Faculty",
+    Labs = "11 Labs",
+    Research = "Power Systems, Electronics, Control Systems, Renewable Energy, Smart Grid Technology, Electric Vehicles",
+    Placements = "90%",
+    TopRecruiters = "Siemens, ABB, BHEL, Schneider Electric, General Electric, Honeywell, Emerson, Delta Electronics",
+    Code = "eee",
+    Image = "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "High-voltage lab, Microprocessor lab, Power electronics lab, Industry-standard equipment",
+    Achievements = "Innovation in Electrical Engineering 2023, 70+ Patents, International Research Collaborations"
+    },
+    new {
+    Name = "Business Administration",
+    Description = "Management, marketing, finance, and entrepreneurship for modern business leaders. Our MBA program develops strategic thinking, leadership skills, and business acumen through case studies, simulations, and real-world consulting projects. Students gain expertise in digital marketing, financial analysis, and operations management.",
+    Category = "Management",
+    Established = "1998",
+    Faculty = "28+ Faculty",
+    Labs = "Case Study Rooms",
+    Research = "Digital Marketing, Finance, Operations Management, Entrepreneurship, Business Analytics, Supply Chain",
+    Placements = "85%",
+    TopRecruiters = "ICICI Bank, HDFC Bank, Deloitte, EY, PwC, KPMG, McKinsey & Company, Boston Consulting Group",
+    Code = "bba",
+    Image = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "Bloomberg Terminal access, Corporate partnerships, International exchange programs, Incubation center",
+    Achievements = "Best B-School Award 2022, 90% CPA Pass Rate, Top 50 MBA Programs in India"
+    },
+    new {
+    Name = "Biotechnology",
+    Description = "Cutting-edge research in genetics, molecular biology, and pharmaceutical sciences. Students explore genetic engineering, bioinformatics, bioprocessing, and drug development. The program combines theoretical knowledge with extensive laboratory experience in modern biotechnology techniques and research methodologies.",
+    Category = "Science",
+    Established = "2000",
+    Faculty = "25+ Faculty",
+    Labs = "6 Research Labs",
+    Research = "Genetic Engineering, Bioinformatics, Drug Discovery, Bioprocessing, Environmental Biotechnology, Medical Biotechnology",
+    Placements = "80%",
+    TopRecruiters = "Biocon, Dr. Reddy's Laboratories, Cipla, Sun Pharma, Lupin, Glenmark, Serum Institute of India",
+    Code = "biotech",
+    Image = "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "Advanced research facilities, Industry collaborations, Patent filing support, International conferences",
+    Achievements = "Research Excellence Award 2023, 40+ Research Publications, 20+ Industry Partnerships"
+    },
+    new {
+    Name = "Architecture",
+    Description = "Creative design, urban planning, and sustainable architectural solutions. Students learn architectural design, building technology, environmental design, urban planning, and heritage conservation. The program emphasizes creativity, sustainability, and innovative design solutions for contemporary challenges.",
+    Category = "Design",
+    Established = "2002",
+    Faculty = "20+ Faculty",
+    Labs = "Design Studios",
+    Research = "Sustainable Architecture, Urban Planning, Heritage Conservation, Green Building Design, Smart Cities",
+    Placements = "75%",
+    TopRecruiters = "DLF, Godrej Properties, Hafeez Contractor, CP Kukreja Associates, Morphogenesis, Studio Lotus",
+    Code = "arch",
+    Image = "https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "State-of-the-art design studios, 3D modeling software, Site visit programs, International workshops",
+    Achievements = "Best Architecture School 2022, 30+ Award-winning Projects, UNESCO Heritage Projects"
+    },
+    new {
+    Name = "Law",
+    Description = "Comprehensive legal education with focus on corporate, criminal, and constitutional law. Students study jurisprudence, contract law, tort law, criminal law, constitutional law, and international law. The program includes moot court competitions, legal aid clinics, and internships with leading law firms and courts.",
+    Category = "Legal Studies",
+    Established = "2005",
+    Faculty = "18+ Faculty",
+    Labs = "Moot Court",
+    Research = "Constitutional Law, Corporate Law, IPR, Cyber Law, Environmental Law, Human Rights Law",
+    Placements = "70%",
+    TopRecruiters = "Supreme Court, High Courts, Amarchand Mangaldas, Khaitan & Co, AZB & Partners, Trilegal",
+    Code = "law",
+    Image = "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&h=600",
+    Highlights = "Modern moot court, Legal aid clinic, Internship programs, Guest lectures by judges",
+    Achievements = "Best Law College 2023, National Moot Court Champions, 95% Bar Exam Pass Rate"
+    }
+    };
+
+    var departments = sampleDepartments;
+
+    // Programs organized by level
+    var programsByLevel = new Dictionary<string, List<dynamic>>
+    {
+        ["UG (Undergraduate Programs)"] = new List<dynamic> {
+            new { Name = "B.Tech Computer Science", Dept = "Computer Science & Engineering", Duration = "4 Years", Fees = "₹2,50,000", Seats = 120, Eligibility = "10+2 with PCM" },
+            new { Name = "B.Tech Mechanical", Dept = "Mechanical Engineering", Duration = "4 Years", Fees = "₹2,40,000", Seats = 100, Eligibility = "10+2 with PCM" },
+            new { Name = "B.Tech Civil", Dept = "Civil Engineering", Duration = "4 Years", Fees = "₹2,30,000", Seats = 90, Eligibility = "10+2 with PCM" },
+            new { Name = "B.Tech Electrical", Dept = "Electrical & Electronics Engineering", Duration = "4 Years", Fees = "₹2,45,000", Seats = 110, Eligibility = "10+2 with PCM" },
+            new { Name = "BBA", Dept = "Business Administration", Duration = "3 Years", Fees = "₹2,20,000", Seats = 90, Eligibility = "10+2 any stream" },
+            new { Name = "B.Sc Biotechnology", Dept = "Biotechnology", Duration = "3 Years", Fees = "₹2,00,000", Seats = 60, Eligibility = "10+2 with PCB" },
+            new { Name = "B.Arch", Dept = "Architecture", Duration = "5 Years", Fees = "₹3,50,000", Seats = 40, Eligibility = "10+2 with Math" },
+            new { Name = "B.A. LLB", Dept = "Law", Duration = "5 Years", Fees = "₹2,00,000", Seats = 80, Eligibility = "10+2 any stream" }
+        },
+        ["PG (Postgraduate Programs)"] = new List<dynamic> {
+            new { Name = "M.Tech Computer Science", Dept = "Computer Science & Engineering", Duration = "2 Years", Fees = "₹3,00,000", Seats = 60, Eligibility = "B.Tech" },
+            new { Name = "M.Tech Mechanical", Dept = "Mechanical Engineering", Duration = "2 Years", Fees = "₹2,90,000", Seats = 50, Eligibility = "B.Tech" },
+            new { Name = "MBA", Dept = "Business Administration", Duration = "2 Years", Fees = "₹4,50,000", Seats = 120, Eligibility = "Bachelor's degree" },
+            new { Name = "M.Sc Biotechnology", Dept = "Biotechnology", Duration = "2 Years", Fees = "₹2,50,000", Seats = 40, Eligibility = "B.Sc" },
+            new { Name = "M.Arch", Dept = "Architecture", Duration = "2 Years", Fees = "₹3,80,000", Seats = 25, Eligibility = "B.Arch" }
+        },
+        ["Professional Programs"] = new List<dynamic> {
+            new { Name = "LLB", Dept = "Law", Duration = "3 Years", Fees = "₹2,10,000", Seats = 120, Eligibility = "Bachelor's degree" }
+        }
+    };
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-green: #f8fafc;
+            --accent-green: #34d399;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #0f172a;
+            --muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow-1: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-2: 0 8px 24px rgba(2,6,23,0.08);
+            --shadow-3: 0 16px 40px rgba(2,6,23,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-green);
+        }
+
+        .campus-btn {
+            background: transparent !important;
+            border: 2px solid white !important;
+            color: var(--primary-green) !important;
+            backdrop-filter: blur(10px) !important;
+        }
+
+            .campus-btn:hover {
+                background: var(--primary-green) !important;
+                color: white !important;
+                border-color: var(--primary-green) !important;
+                transform: translateY(-3px) !important;
+                box-shadow: var(--shadow-heavy) !important;
+                animation: flip 0.8s ease forwards;
+            }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .header::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -20%;
+                width: 800px;
+                height: 800px;
+                border: 2px solid rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                z-index: 1;
+            }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            margin-bottom: 3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .overview-stat {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-2);
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .overview-stat::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, var(--primary-green), var(--accent-green));
+            }
+
+            .overview-stat:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-3);
+            }
+
+        .overview-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .overview-stat-label {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Section Headers */
+        .program-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Department Cards Grid */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* exactly 3 columns */
+            gap: 2rem;
+        }
+
+
+        .dept-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-2);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+            .dept-card:hover {
+                transform: translateY(-8px);
+                box-shadow: var(--shadow-3);
+            }
+
+        .dept-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+            .dept-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+
+        .dept-card:hover .dept-image img {
+            transform: scale(1.05);
+        }
+
+        .dept-category-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(34, 197, 94, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .dept-content {
+            padding: 1.5rem;
+        }
+
+        .dept-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .dept-description {
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Department Stats */
+        .dept-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding: 1rem;
+            background: var(--light-green);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Programs Section */
+        .dept-programs {
+            margin-bottom: 1.5rem;
+        }
+
+        .programs-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .program-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .program-tag {
+            background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .dept-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-custom {
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+            .btn-outline-custom:hover {
+                background: var(--primary-green);
+                color: white;
+            }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+        }
+
+            .btn-primary-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-2);
+            }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            padding: 1.5rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .dept-hero-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .dept-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title-modal {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-title {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .research-areas,
+        .highlights-section,
+        .achievements-section {
+            margin-bottom: 2rem;
+        }
+
+            .research-areas p,
+            .highlights-section p,
+            .achievements-section p {
+                color: var(--muted);
+                line-height: 1.6;
+            }
+
+        /* Program Tabs */
+        .nav-tabs {
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+
+            .nav-tabs .nav-link {
+                border: none;
+                border-radius: 10px;
+                margin-right: 0.5rem;
+                color: var(--muted);
+                font-weight: 600;
+                padding: 0.75rem 1.25rem;
+                background: var(--light-green);
+            }
+
+                .nav-tabs .nav-link.active {
+                    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+                    color: white;
+                }
+
+        .program-item {
+            background: var(--light-green);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .program-name-modal {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .program-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .program-detail {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Swiper -->
+    <section class="hero-section" id="home">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-1">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1">
+                                            <span class="badge-text">
+                                                🏛 Explore Our Departments
+                                            </span>
+                                        </div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Excellence Across
+                                            <span class="text-highlight">All Disciplines</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Discover our diverse range of departments, each dedicated to
+                                            academic excellence, research innovation, and holistic student development.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#departments-list" class="btn apply-btn btn-lg me-3" data-aos="flip-up">
+                                                <i class="fas fa-th-list me-2"></i>View Departments
+                                            </a>
+                                            <a href="#faculty" class="btn explore-btn text-white btn-lg" data-aos="flip-up">
+                                                <i class="fas fa-user-tie me-2"></i>Meet Our Faculty
+                                            </a>
+                                        </div>
+
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>15+</h4>
+                                                        <small>Academic Departments</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>200+</h4>
+                                                        <small>Faculty Members</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>5000+</h4>
+                                                        <small>Students Enrolled</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>50+</h4>
+                                                        <small>Research Labs</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-2">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1">
+                                            <span class="badge-text">
+                                                🎓 From Science to Arts
+                                            </span>
+                                        </div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Academic Diversity,
+                                            <span class="text-highlight">One Campus</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Whether it's engineering, humanities, commerce, or sciences,
+                                            our departments provide specialized programs for every field of interest.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#ug-programs" class="btn research-btn btn-lg me-3" data-aos="fade-up">
+                                                <i class="fas fa-graduation-cap me-2"></i>UG Programs
+                                            </a>
+                                            <a href="#pg-programs" class="btn campus-btn text-white btn-lg" data-aos="fade-up">
+                                                <i class="fas fa-user-graduate me-2"></i>PG & Professional Courses
+                                            </a>
+                                        </div>
+
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>8+</h4>
+                                                        <small>UG Departments</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>6+</h4>
+                                                        <small>PG Departments</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>5+</h4>
+                                                        <small>Professional Courses</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>20+</h4>
+                                                        <small>Specializations</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-3">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1">
+                                            <span class="badge-text">
+                                                🔬 Knowledge Meets Innovation
+                                            </span>
+                                        </div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Departments Driving
+                                            <span class="text-highlight">Innovation</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Our academic departments actively engage in research,
+                                            industry collaborations, and innovative teaching methods to
+                                            prepare students for global opportunities.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#research-departments" class="btn global-btn btn-lg me-3" data-aos="zoom-in">
+                                                <i class="fas fa-flask me-2"></i>Research Departments
+                                            </a>
+                                            <a href="#collaborations" class="btn text-white partners-btn btn-lg" data-aos="zoom-in">
+                                                <i class="fas fa-handshake me-2"></i>Industry Collaborations
+                                            </a>
+                                        </div>
+
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>100+</h4>
+                                                        <small>Research Projects</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>40+</h4>
+                                                        <small>Industry Tie-ups</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>75+</h4>
+                                                        <small>Conference Papers</small>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3 col-6">
+                                                    <div class="stat-mini">
+                                                        <h4>25+</h4>
+                                                        <small>Innovation Awards</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Stats Overview -->
+            <div class="stats-overview" data-aos="fade-up" data-aos-duration="800">
+                <div class="stats-grid">
+                    <div class="overview-stat" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="overview-stat-number">6</div>
+                        <div class="overview-stat-label">Total Departments</div>
+                    </div>
+                    <div class="overview-stat" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="overview-stat-number">19</div>
+                        <div class="overview-stat-label">Academic Programs</div>
+                    </div>
+                    <div class="overview-stat" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="overview-stat-number">808</div>
+                        <div class="overview-stat-label">Total Seats</div>
+                    </div>
+                    <div class="overview-stat" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="overview-stat-number">4</div>
+                        <div class="overview-stat-label">Categories</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bachelor Programs Section -->
+            <section class="program-section">
+                <div class="section-header" data-aos="fade-right" data-aos-duration="800">
+                    <h2 class="section-title">Bachelor Programs</h2>
+                    <p class="section-subtitle">6 undergraduate programs across 6 departments with 360 total seats</p>
+                </div>
+
+                <div class="departments-grid">
+                    <!-- Chemistry Department -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=200&fit=crop" alt="Chemistry Department" loading="lazy" />
+                            <div class="dept-category-badge">🧪 Natural Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Chemistry Department</h3>
+                            <p class="dept-description">Leading research in organic, inorganic, and analytical chemistry with state-of-the-art laboratories and experienced faculty.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">25</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">95%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">B.Sc. Chemistry</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3 years |
+                                    <strong>Fees:</strong> PKR 120,000/year |
+                                    <strong>Seats:</strong> 60
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalCHEM">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- French Department -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=200&fit=crop" alt="French Department" loading="lazy" />
+                            <div class="dept-category-badge">📚 Languages</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">French Department</h3>
+                            <p class="dept-description">Comprehensive French language and literature programs with cultural immersion and exchange opportunities.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">88%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">B.A. French</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3 years |
+                                    <strong>Fees:</strong> PKR 110,000/year |
+                                    <strong>Seats:</strong> 40
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalFREN">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Economics Department -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&h=200&fit=crop" alt="Economics Department" loading="lazy" />
+                            <div class="dept-category-badge">📊 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Economics Department</h3>
+                            <p class="dept-description">Advanced economics education with focus on theoretical foundations and practical applications in modern economic systems.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">30</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">92%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">B.A. Economics</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3 years |
+                                    <strong>Fees:</strong> PKR 115,000/year |
+                                    <strong>Seats:</strong> 80
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalECON">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Psychology Department -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop" alt="Psychology Department" loading="lazy" />
+                            <div class="dept-category-badge">🧠 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Psychology Department</h3>
+                            <p class="dept-description">Comprehensive psychology programs covering cognitive, clinical, and behavioral psychology with modern research facilities.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">22</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">90%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">B.A. Psychology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3 years |
+                                    <strong>Fees:</strong> PKR 120,000/year |
+                                    <strong>Seats:</strong> 60
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalPSYC">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Geology Department -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=400&h=200&fit=crop" alt="Geology Department" loading="lazy" />
+                            <div class="dept-category-badge">🌍 Earth Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Geology Department</h3>
+                            <p class="dept-description">Earth sciences education with emphasis on fieldwork, mineral exploration, and environmental geology research.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">93%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">B.Sc. Geology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3 years |
+                                    <strong>Fees:</strong> PKR 125,000/year |
+                                    <strong>Seats:</strong> 50
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalGEOL">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mathematics Department -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=200&fit=crop" alt="Mathematics Department" loading="lazy" />
+                            <div class="dept-category-badge">🔢 Mathematical Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Mathematics Department</h3>
+                            <p class="dept-description">Pure and applied mathematics with strong foundation in analytical thinking and problem-solving methodologies.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">20</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">94%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">B.Sc. Mathematics</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3 years |
+                                    <strong>Fees:</strong> PKR 115,000/year |
+                                    <strong>Seats:</strong> 70
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMATH">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Master Programs Section -->
+            <section class="program-section">
+                <div class="section-header" data-aos="fade-right" data-aos-duration="800">
+                    <h2 class="section-title">Master Programs</h2>
+                    <p class="section-subtitle">6 postgraduate programs across 6 departments with 180 total seats</p>
+                </div>
+
+                <div class="departments-grid">
+                    <!-- Master Chemistry -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=200&fit=crop" alt="Master Chemistry" loading="lazy" />
+                            <div class="dept-category-badge">🧪 Natural Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Chemistry Department</h3>
+                            <p class="dept-description">Advanced chemistry research with specializations in organic synthesis, analytical methods, and materials science.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">25</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">97%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">M.Sc. Chemistry</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 2 years |
+                                    <strong>Fees:</strong> PKR 150,000/year |
+                                    <strong>Seats:</strong> 30
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMCHEM">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master French -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=200&fit=crop" alt="Master French" loading="lazy" />
+                            <div class="dept-category-badge">📚 Languages</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">French Department</h3>
+                            <p class="dept-description">Advanced French literature, linguistics, and cultural studies with research opportunities in francophone literature.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">91%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">M.A. French</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 2 years |
+                                    <strong>Fees:</strong> PKR 135,000/year |
+                                    <strong>Seats:</strong> 20
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMFREN">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master Economics -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&h=200&fit=crop" alt="Master Economics" loading="lazy" />
+                            <div class="dept-category-badge">📊 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Economics Department</h3>
+                            <p class="dept-description">Advanced economic theory, econometrics, and policy analysis with focus on research and analytical skills.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">30</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">95%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">M.A. Economics</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 2 years |
+                                    <strong>Fees:</strong> PKR 145,000/year |
+                                    <strong>Seats:</strong> 40
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMECON">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master Psychology -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop" alt="Master Psychology" loading="lazy" />
+                            <div class="dept-category-badge">🧠 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Psychology Department</h3>
+                            <p class="dept-description">Advanced psychology with specializations in clinical, cognitive, and research psychology methodologies.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">22</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">93%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">M.A. Psychology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 2 years |
+                                    <strong>Fees:</strong> PKR 150,000/year |
+                                    <strong>Seats:</strong> 30
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMPSYC">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master Geology -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=400&h=200&fit=crop" alt="Master Geology" loading="lazy" />
+                            <div class="dept-category-badge">🌍 Earth Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Geology Department</h3>
+                            <p class="dept-description">Advanced earth sciences with research in petrology, hydrogeology, and environmental geology applications.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">96%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">M.Sc. Geology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 2 years |
+                                    <strong>Fees:</strong> PKR 155,000/year |
+                                    <strong>Seats:</strong> 25
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMGEOL">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master Mathematics -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=200&fit=crop" alt="Master Mathematics" loading="lazy" />
+                            <div class="dept-category-badge">🔢 Mathematical Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Mathematics Department</h3>
+                            <p class="dept-description">Advanced mathematical research in pure mathematics, applied mathematics, and computational methods.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">20</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">97%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">M.Sc. Mathematics</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 2 years |
+                                    <strong>Fees:</strong> PKR 145,000/year |
+                                    <strong>Seats:</strong> 35
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalMMATH">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PhD Programs Section -->
+            <section class="program-section">
+                <div class="section-header" data-aos="fade-right" data-aos-duration="800">
+                    <h2 class="section-title">PhD Programs</h2>
+                    <p class="section-subtitle">5 doctoral programs across 5 departments with 48 total seats</p>
+                </div>
+
+                <div class="departments-grid">
+                    <!-- PhD Chemistry -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=200&fit=crop" alt="PhD Chemistry" loading="lazy" />
+                            <div class="dept-category-badge">🧪 Natural Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Chemistry Department</h3>
+                            <p class="dept-description">Doctoral research in advanced chemistry with cutting-edge facilities and international collaboration opportunities.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">25</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Research Output</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Ph.D. Chemistry</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3-5 years |
+                                    <strong>Fees:</strong> PKR 180,000/year |
+                                    <strong>Seats:</strong> 10
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalPCHEM">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PhD Economics -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&h=200&fit=crop" alt="PhD Economics" loading="lazy" />
+                            <div class="dept-category-badge">📊 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Economics Department</h3>
+                            <p class="dept-description">Doctoral research in economic theory, policy analysis, and quantitative methods with global research partnerships.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">30</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Research Output</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Ph.D. Economics</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3-5 years |
+                                    <strong>Fees:</strong> PKR 175,000/year |
+                                    <strong>Seats:</strong> 12
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalPECON">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PhD Psychology -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop" alt="PhD Psychology" loading="lazy" />
+                            <div class="dept-category-badge">🧠 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Psychology Department</h3>
+                            <p class="dept-description">Doctoral research in clinical, cognitive, and experimental psychology with state-of-the-art research laboratories.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">22</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Research Output</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Ph.D. Psychology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3-5 years |
+                                    <strong>Fees:</strong> PKR 180,000/year |
+                                    <strong>Seats:</strong> 8
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalPPSYC">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PhD Geology -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=400&h=200&fit=crop" alt="PhD Geology" loading="lazy" />
+                            <div class="dept-category-badge">🌍 Earth Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Geology Department</h3>
+                            <p class="dept-description">Doctoral research in earth sciences with focus on environmental geology, petrology, and mineral exploration.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Research Output</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Ph.D. Geology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3-5 years |
+                                    <strong>Fees:</strong> PKR 185,000/year |
+                                    <strong>Seats:</strong> 8
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalPGEOL">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PhD Mathematics -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=200&fit=crop" alt="PhD Mathematics" loading="lazy" />
+                            <div class="dept-category-badge">🔢 Mathematical Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Mathematics Department</h3>
+                            <p class="dept-description">Doctoral research in pure and applied mathematics with emphasis on advanced mathematical theory and applications.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">20</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Research Output</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Ph.D. Mathematics</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 3-5 years |
+                                    <strong>Fees:</strong> PKR 170,000/year |
+                                    <strong>Seats:</strong> 10
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalPMATH">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diploma Programs Section -->
+            <section class="program-section">
+                <div class="section-header" data-aos="fade-right" data-aos-duration="800">
+                    <h2 class="section-title">Diploma Programs</h2>
+                    <p class="section-subtitle">2 professional diploma programs with 55 total seats</p>
+                </div>
+
+                <div class="departments-grid">
+                    <!-- Diploma French -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=200&fit=crop" alt="Diploma French" loading="lazy" />
+                            <div class="dept-category-badge">📚 Languages</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">French Department</h3>
+                            <p class="dept-description">Professional diploma in French language with focus on practical communication skills and cultural competency.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">85%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Diploma in French</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 1 year |
+                                    <strong>Fees:</strong> PKR 80,000/year |
+                                    <strong>Seats:</strong> 30
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalDFREN">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diploma Applied Psychology -->
+                    <div class="dept-card" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+                        <div class="dept-image">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop" alt="Diploma Applied Psychology" loading="lazy" />
+                            <div class="dept-category-badge">🧠 Social Sciences</div>
+                        </div>
+                        <div class="dept-content">
+                            <h3 class="dept-name">Psychology Department</h3>
+                            <p class="dept-description">Professional diploma in applied psychology with practical training in counseling and psychological assessment.</p>
+
+                            <div class="dept-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">22</div>
+                                    <div class="stat-label">Faculty</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">88%</div>
+                                    <div class="stat-label">Placements</div>
+                                </div>
+                            </div>
+
+                            <div class="dept-programs">
+                                <div class="programs-title">Available Program:</div>
+                                <div class="program-list">
+                                    <span class="program-tag">Diploma in Applied Psychology</span>
+                                </div>
+                                <div style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted);">
+                                    <strong>Duration:</strong> 1 year |
+                                    <strong>Fees:</strong> PKR 90,000/year |
+                                    <strong>Seats:</strong> 25
+                                </div>
+                            </div>
+
+                            <div class="dept-actions">
+                                <button class="btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#modalDPSYC">View Details</button>
+                                <a href="/Admission/Apply" class="btn-custom btn-primary-custom">Apply Now</a>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+
+    <script>
+        // Initialize AOS
+          AOS.init({
+              duration: 800,
+              easing: 'ease-in-out',
+              once: true,
+              offset: 100
+          });
+
+          // Handle window resize
+          window.addEventListener('resize', function() {
+              AOS.refresh();
+          });
+
+          // Add smooth hover effects
+          document.querySelectorAll('.dept-card').forEach(card => {
+              card.addEventListener('mouseenter', function() {
+                  this.style.transform = 'translateY(-8px)';
+                  this.style.boxShadow = 'var(--shadow-3)';
+              });
+
+              card.addEventListener('mouseleave', function() {
+                  this.style.transform = 'translateY(0)';
+                  this.style.boxShadow = 'var(--shadow-2)';
+              });
+          });
+
+          // Add click animation for buttons
+          document.querySelectorAll('.btn-custom').forEach(button => {
+              button.addEventListener('click', function(e) {
+                  // Create ripple effect
+                  const ripple = document.createElement('span');
+                  const rect = this.getBoundingClientRect();
+                  const size = Math.max(rect.width, rect.height);
+                  const x = e.clientX - rect.left - size / 2;
+                  const y = e.clientY - rect.top - size / 2;
+
+                  ripple.style.width = ripple.style.height = size + 'px';
+                  ripple.style.left = x + 'px';
+                  ripple.style.top = y + 'px';
+                  ripple.classList.add('ripple');
+
+                  this.appendChild(ripple);
+
+                  setTimeout(() => {
+                      ripple.remove();
+                  }, 600);
+              });
+          });
+
+          // Add scroll-triggered animations for stats
+          const observerOptions = {
+              threshold: 0.5,
+              rootMargin: '0px 0px -50px 0px'
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                      const statNumber = entry.target.querySelector('.overview-stat-number');
+                      const finalValue = parseInt(statNumber.textContent);
+                      animateNumber(statNumber, 0, finalValue, 1500);
+                  }
+              });
+          }, observerOptions);
+
+          document.querySelectorAll('.overview-stat').forEach(stat => {
+              observer.observe(stat);
+          });
+
+          // Number animation function
+          function animateNumber(element, start, end, duration) {
+              const startTime = performance.now();
+              const isPercentage = element.textContent.includes('%');
+
+              function updateNumber(currentTime) {
+                  const elapsed = currentTime - startTime;
+                  const progress = Math.min(elapsed / duration, 1);
+
+                  // Easing function for smooth animation
+                  const easeOut = 1 - Math.pow(1 - progress, 3);
+                  const current = Math.round(start + (end - start) * easeOut);
+
+                  element.textContent = current + (isPercentage ? '%' : '');
+
+                  if (progress < 1) {
+                      requestAnimationFrame(updateNumber);
+                  }
+              }
+
+              requestAnimationFrame(updateNumber);
+          }
+
+          // Smooth scrolling for anchor links
+          document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+              anchor.addEventListener('click', function (e) {
+                  e.preventDefault();
+                  const target = document.querySelector(this.getAttribute('href'));
+                  if (target) {
+                      target.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start'
+                      });
+                  }
+              });
+          });
+
+          // Add loading animation for images
+          document.querySelectorAll('.dept-image img').forEach(img => {
+              img.addEventListener('load', function() {
+                  this.style.opacity = '0';
+                  this.style.transform = 'scale(1.1)';
+                  setTimeout(() => {
+                      this.style.transition = 'all 0.6s ease';
+                      this.style.opacity = '1';
+                      this.style.transform = 'scale(1)';
+                  }, 100);
+              });
+          });
+
+          // Add CSS for ripple effect
+          const style = document.createElement('style');
+          style.textContent = `
+              .btn-custom {
+                  position: relative;
+                  overflow: hidden;
+              }
+
+              .ripple {
+                  position: absolute;
+                  border-radius: 50%;
+                  background: rgba(255, 255, 255, 0.4);
+                  transform: scale(0);
+                  animation: ripple-animation 0.6s ease-out;
+                  pointer-events: none;
+              }
+
+
+
+              .program-tag {
+                  transition: all 0.3s ease;
+              }
+
+              .program-tag:hover {
+                  transform: translateY(-2px);
+                  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+              }
+
+              .overview-stat-number {
+                  transition: all 0.3s ease;
+              }
+
+              .info-card:hover {
+                  transform: translateY(-3px);
+                  box-shadow: var(--shadow-2);
+              }
+
+              .stat-item:hover .stat-value {
+                  transform: scale(1.1);
+                  transition: transform 0.3s ease;
+              }
+          `;
+          document.head.appendChild(style);
+
+          // Add parallax effect to section headers
+          window.addEventListener('scroll', () => {
+              const scrolled = window.pageYOffset;
+              const parallaxElements = document.querySelectorAll('.section-header');
+
+              parallaxElements.forEach(element => {
+                  const rate = scrolled * -0.2;
+                  element.style.transform = `translateY(${rate}px)`;
+              });
+          });
+
+          // Performance optimization: throttle scroll events
+          function throttle(func, limit) {
+              let inThrottle;
+              return function() {
+                  const args = arguments;
+                  const context = this;
+                  if (!inThrottle) {
+                      func.apply(context, args);
+                      inThrottle = true;
+                      setTimeout(() => inThrottle = false, limit);
+                  }
+              }
+          }
+
+          // Apply throttling to scroll event
+          window.addEventListener('scroll', throttle(() => {
+              // Scroll-based animations here
+          }, 16)); // ~60fps
+    </script>
+</body>
+</html>

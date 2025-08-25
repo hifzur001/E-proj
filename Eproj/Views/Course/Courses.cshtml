@@ -1,0 +1,1164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-green: #f8fafc;
+            --accent-green: #34d399;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #0f172a;
+            --muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow-1: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-2: 0 8px 24px rgba(2,6,23,0.08);
+            --shadow-3: 0 16px 40px rgba(2,6,23,0.12);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(180deg, var(--light-green) 0%, #eef2f7 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34,197,94,0.12);
+            color: var(--dark-green);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 10px 0 10px;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* Filters */
+        .filter-controls {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-1);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .input-group .form-control {
+            border-radius: 12px;
+            padding: 12px 14px;
+            border-color: var(--border);
+        }
+
+        .input-group-text {
+            border-radius: 12px 0 0 12px;
+            border-color: var(--border);
+            background: #f8fafc;
+        }
+
+        .filter-select {
+            border-radius: 12px;
+            padding: 10px 12px;
+            border-color: var(--border);
+            background: #fff;
+        }
+
+        /* Grid */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Card */
+        .program-card {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-1);
+            transform: translateY(0);
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        }
+
+            .program-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-2);
+                border-color: #cbd5e1;
+            }
+
+        .program-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .program-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: max-content;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px dashed #a7f3d0;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+            .program-level.pg {
+                color: #7c2d12;
+                background: #fef7ed;
+                border-color: #fed7aa;
+            }
+
+            .program-level.phd {
+                color: #7c2852;
+                background: #fdf2f8;
+                border-color: #fbcfe8;
+            }
+
+            .program-level.diploma {
+                color: #1e3a8a;
+                background: #eff6ff;
+                border-color: #bfdbfe;
+            }
+
+        .program-title {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.3;
+            min-height: 2.6em; /* 2 lines reserved */
+        }
+
+        .program-dept {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: .95rem;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+            .program-dept i {
+                color: var(--primary-green);
+            }
+
+        .program-desc {
+            color: #334155;
+            font-size: .92rem;
+            margin: 0;
+            min-height: 3.6em; /* keep height stable (approx 3 lines) */
+        }
+
+        .program-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .meta-value {
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .meta-label {
+            font-size: .75rem;
+            color: var(--muted);
+        }
+
+        .program-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-outline-custom,
+        .btn-primary-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            padding: 10px 14px;
+            border: 2px solid transparent;
+            transition: all .2s ease;
+        }
+
+        .btn-outline-custom {
+            border-color: #cbd5e1;
+            color: #0f172a;
+            background: #fff;
+        }
+
+            .btn-outline-custom:hover {
+                border-color: var(--dark-green);
+                color: var(--dark-green);
+            }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(16,185,129,0.25);
+        }
+
+            .btn-primary-custom:hover {
+                filter: brightness(.95);
+                transform: translateY(-1px);
+            }
+
+        /* Empty state */
+        .empty-state {
+            margin: 28px auto 0;
+            text-align: center;
+            padding: 28px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            color: var(--muted);
+            display: none; /* Initially hidden */
+            grid-column: span 12;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Swiper (Courses) -->
+    <section class="hero-section" id="home">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-1">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1">
+                                            <span class="badge-text">📚 Undergraduate Programs</span>
+                                        </div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Explore Diverse
+                                            <span class="text-highlight">UG Courses</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            We offer a wide range of undergraduate programs across Science, Commerce, Arts, and Technology streams.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#ug-courses" class="btn apply-btn btn-lg me-3" data-aos="flip-up">
+                                                <i class="fas fa-graduation-cap me-2"></i>UG Courses
+                                            </a>
+                                            <a href="#departments" class="btn explore-btn text-white btn-lg" data-aos="flip-up">
+                                                <i class="fas fa-university me-2"></i>Departments
+                                            </a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>30+</h4><small>UG Programs</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>10+</h4><small>Departments</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>200+</h4><small>Faculty Members</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>5000+</h4><small>Students Enrolled</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-2">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1"><span class="badge-text">🎓 Postgraduate Programs</span></div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Advanced Learning with
+                                            <span class="text-highlight">PG Courses</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Our postgraduate programs are designed to provide specialized knowledge, research opportunities, and career advancement.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#pg-courses" class="btn research-btn btn-lg me-3" data-aos="fade-up"><i class="fas fa-user-graduate me-2"></i>PG Courses</a>
+                                            <a href="#research" class="btn campus-btn text-white btn-lg" data-aos="fade-up"><i class="fas fa-flask me-2"></i>Research</a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>20+</h4><small>PG Programs</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>500+</h4><small>PG Students</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>50+</h4><small>Research Projects</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>100+</h4><small>Publications</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-3">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1"><span class="badge-text">🌍 Specialized Programs</span></div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Professional & Career-Oriented
+                                            <span class="text-highlight">Courses</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            We offer diploma, certification, and skill-based courses to equip students with practical knowledge and industry-ready expertise.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#certifications" class="btn global-btn btn-lg me-3" data-aos="zoom-in"><i class="fas fa-certificate me-2"></i>Certifications</a>
+                                            <a href="#career-courses" class="btn text-white partners-btn btn-lg" data-aos="zoom-in"><i class="fas fa-briefcase me-2"></i>Career Courses</a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>15+</h4><small>Diploma Programs</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>25+</h4><small>Certifications</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>1000+</h4><small>Industry Tie-ups</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>95%</h4><small>Placement Rate</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="scroll-indicator"><div class="scroll-arrow"></div></div>
+    </section>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge"><i class="fas fa-graduation-cap me-2"></i> Our Courses</span>
+                    <h2 class="section-title">Explore Your Future</h2>
+                    <p class="section-description">Choose from a wide range of programs designed to equip you with the skills and knowledge for a successful career.</p>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="filter-controls">
+                            <div class="row align-items-center">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                        <input type="text" class="form-control" id="searchInput" placeholder="Search for courses..." aria-label="Search">
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3 mb-md-0">
+                                    <select class="form-select filter-select" id="levelFilter">
+                                        <option value="All" selected>All Levels</option>
+                                        <option value="Bachelor">Bachelor</option>
+                                        <option value="Master">Master</option>
+                                        <option value="PhD">PhD</option>
+                                        <option value="Diploma">Diploma</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select filter-select" id="deptFilter">
+                                        <option value="All" selected>All Departments</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Languages">Languages</option>
+                                        <option value="Economics">Economics</option>
+                                        <option value="Psychology">Psychology</option>
+                                        <option value="Geology">Geology</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-grid" id="courseGrid">
+                    <!-- Bachelor Programs -->
+                    <a href="#" class="program-card" data-level="Bachelor" data-dept="Chemistry" data-title="B.Sc. Chemistry">
+                        <div class="program-content">
+                            <span class="program-level">Bachelor</span>
+                            <h3 class="program-title">B.Sc. Chemistry</h3>
+                            <p class="program-dept"><i class="fas fa-flask"></i> Chemistry</p>
+                            <p class="program-desc">Comprehensive chemistry program covering organic, inorganic, and physical chemistry with extensive laboratory work.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 120,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">60</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Bachelor" data-dept="Languages" data-title="B.A. French">
+                        <div class="program-content">
+                            <span class="program-level">Bachelor</span>
+                            <h3 class="program-title">B.A. French</h3>
+                            <p class="program-dept"><i class="fas fa-language"></i> Languages</p>
+                            <p class="program-desc">Master the French language with focus on literature, culture, and practical communication skills.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 110,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">40</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Bachelor" data-dept="Economics" data-title="B.A. Economics">
+                        <div class="program-content">
+                            <span class="program-level">Bachelor</span>
+                            <h3 class="program-title">B.A. Economics</h3>
+                            <p class="program-dept"><i class="fas fa-chart-line"></i> Economics</p>
+                            <p class="program-desc">Study economic theory, policy analysis, and quantitative methods to understand market dynamics.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 115,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">80</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Bachelor" data-dept="Psychology" data-title="B.A. Psychology">
+                        <div class="program-content">
+                            <span class="program-level">Bachelor</span>
+                            <h3 class="program-title">B.A. Psychology</h3>
+                            <p class="program-dept"><i class="fas fa-brain"></i> Psychology</p>
+                            <p class="program-desc">Explore human behavior, cognitive processes, and mental health through scientific research methods.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 120,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">60</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Bachelor" data-dept="Geology" data-title="B.Sc. Geology">
+                        <div class="program-content">
+                            <span class="program-level">Bachelor</span>
+                            <h3 class="program-title">B.Sc. Geology</h3>
+                            <p class="program-dept"><i class="fas fa-mountain"></i> Geology</p>
+                            <p class="program-desc">Study Earth's structure, processes, and history through field work and laboratory analysis.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 125,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">50</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Bachelor" data-dept="Mathematics" data-title="B.Sc. Mathematics">
+                        <div class="program-content">
+                            <span class="program-level">Bachelor</span>
+                            <h3 class="program-title">B.Sc. Mathematics</h3>
+                            <p class="program-dept"><i class="fas fa-calculator"></i> Mathematics</p>
+                            <p class="program-desc">Advanced mathematical concepts including calculus, algebra, statistics, and applied mathematics.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 115,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">70</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Master Programs -->
+                    <a href="#" class="program-card" data-level="Master" data-dept="Chemistry" data-title="M.Sc. Chemistry">
+                        <div class="program-content">
+                            <span class="program-level pg">Master</span>
+                            <h3 class="program-title">M.Sc. Chemistry</h3>
+                            <p class="program-dept"><i class="fas fa-flask"></i> Chemistry</p>
+                            <p class="program-desc">Advanced chemistry studies with research opportunities in specialized areas and modern instrumentation.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">2</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 150,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">30</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Master" data-dept="Languages" data-title="M.A. French">
+                        <div class="program-content">
+                            <span class="program-level pg">Master</span>
+                            <h3 class="program-title">M.A. French</h3>
+                            <p class="program-dept"><i class="fas fa-language"></i> Languages</p>
+                            <p class="program-desc">Advanced French studies including literature, linguistics, and translation with cultural immersion.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">2</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 135,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">20</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Master" data-dept="Economics" data-title="M.A. Economics">
+                        <div class="program-content">
+                            <span class="program-level pg">Master</span>
+                            <h3 class="program-title">M.A. Economics</h3>
+                            <p class="program-dept"><i class="fas fa-chart-line"></i> Economics</p>
+                            <p class="program-desc">Advanced economic analysis, econometrics, and policy research with practical applications.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">2</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 145,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">40</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Master" data-dept="Psychology" data-title="M.A. Psychology">
+                        <div class="program-content">
+                            <span class="program-level pg">Master</span>
+                            <h3 class="program-title">M.A. Psychology</h3>
+                            <p class="program-dept"><i class="fas fa-brain"></i> Psychology</p>
+                            <p class="program-desc">Advanced psychological research methods, clinical practice, and specialized therapeutic approaches.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">2</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 150,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">30</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Master" data-dept="Geology" data-title="M.Sc. Geology">
+                        <div class="program-content">
+                            <span class="program-level pg">Master</span>
+                            <h3 class="program-title">M.Sc. Geology</h3>
+                            <p class="program-dept"><i class="fas fa-mountain"></i> Geology</p>
+                            <p class="program-desc">Advanced geological research including petrology, structural geology, and environmental studies.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">2</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 155,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">25</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Master" data-dept="Mathematics" data-title="M.Sc. Mathematics">
+                        <div class="program-content">
+                            <span class="program-level pg">Master</span>
+                            <h3 class="program-title">M.Sc. Mathematics</h3>
+                            <p class="program-dept"><i class="fas fa-calculator"></i> Mathematics</p>
+                            <p class="program-desc">Advanced mathematical analysis, number theory, and computational mathematics with research opportunities.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">2</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 145,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">35</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- PhD Programs -->
+                    <a href="#" class="program-card" data-level="PhD" data-dept="Chemistry" data-title="Ph.D. Chemistry">
+                        <div class="program-content">
+                            <span class="program-level phd">PhD</span>
+                            <h3 class="program-title">Ph.D. Chemistry</h3>
+                            <p class="program-dept"><i class="fas fa-flask"></i> Chemistry</p>
+                            <p class="program-desc">Doctoral research in advanced chemistry with cutting-edge laboratory facilities and international collaborations.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3-5</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 180,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">10</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="PhD" data-dept="Economics" data-title="Ph.D. Economics">
+                        <div class="program-content">
+                            <span class="program-level phd">PhD</span>
+                            <h3 class="program-title">Ph.D. Economics</h3>
+                            <p class="program-dept"><i class="fas fa-chart-line"></i> Economics</p>
+                            <p class="program-desc">Doctoral research in economic theory, policy analysis, and quantitative methods with global perspective.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3-5</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 175,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">12</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="PhD" data-dept="Psychology" data-title="Ph.D. Psychology">
+                        <div class="program-content">
+                            <span class="program-level phd">PhD</span>
+                            <h3 class="program-title">Ph.D. Psychology</h3>
+                            <p class="program-dept"><i class="fas fa-brain"></i> Psychology</p>
+                            <p class="program-desc">Doctoral research in psychological sciences with emphasis on clinical, cognitive, and social psychology.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3-5</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 180,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">8</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="PhD" data-dept="Geology" data-title="Ph.D. Geology">
+                        <div class="program-content">
+                            <span class="program-level phd">PhD</span>
+                            <h3 class="program-title">Ph.D. Geology</h3>
+                            <p class="program-dept"><i class="fas fa-mountain"></i> Geology</p>
+                            <p class="program-desc">Doctoral research in earth sciences with focus on environmental geology and natural resource exploration.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3-5</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 185,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">8</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="PhD" data-dept="Mathematics" data-title="Ph.D. Mathematics">
+                        <div class="program-content">
+                            <span class="program-level phd">PhD</span>
+                            <h3 class="program-title">Ph.D. Mathematics</h3>
+                            <p class="program-dept"><i class="fas fa-calculator"></i> Mathematics</p>
+                            <p class="program-desc">Doctoral research in pure and applied mathematics with opportunities in computational mathematics.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">3-5</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 170,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">10</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Diploma Programs -->
+                    <a href="#" class="program-card" data-level="Diploma" data-dept="Languages" data-title="Diploma in French">
+                        <div class="program-content">
+                            <span class="program-level diploma">Diploma</span>
+                            <h3 class="program-title">Diploma in French</h3>
+                            <p class="program-dept"><i class="fas fa-language"></i> Languages</p>
+                            <p class="program-desc">Intensive French language program focusing on practical communication and cultural understanding.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">1</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 80,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">30</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="program-card" data-level="Diploma" data-dept="Psychology" data-title="Diploma in Applied Psychology">
+                        <div class="program-content">
+                            <span class="program-level diploma">Diploma</span>
+                            <h3 class="program-title">Diploma in Applied Psychology</h3>
+                            <p class="program-dept"><i class="fas fa-brain"></i> Psychology</p>
+                            <p class="program-desc">Practical psychology program focusing on counseling techniques and therapeutic interventions.</p>
+                            <div class="program-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">1</div>
+                                    <div class="meta-label">Years</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">PKR 90,000</div>
+                                    <div class="meta-label">Fees (per year)</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">25</div>
+                                    <div class="meta-label">Seats</div>
+                                </div>
+                            </div>
+                            <div class="program-actions">
+                                <button class="btn btn-outline-custom flex-grow-1">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                                <button type="button"
+                                        class="btn btn-primary-custom flex-grow-1"
+                                        onclick="window.location.href='/Admission/Apply'">
+                                    <i class="fas fa-arrow-right"></i> Apply Now
+                                </button>
+
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="empty-state" id="emptyState">
+                        <p>No courses match your search criteria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const levelFilter = document.getElementById('levelFilter');
+            const deptFilter = document.getElementById('deptFilter');
+            const courseCards = document.querySelectorAll('.program-card');
+            const emptyState = document.getElementById('emptyState');
+
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedLevel = levelFilter.value;
+                const selectedDept = deptFilter.value;
+                let visibleCardsCount = 0;
+
+                courseCards.forEach(card => {
+                    const cardTitle = card.querySelector('.program-title').textContent.toLowerCase();
+                    const cardDept = card.dataset.dept.toLowerCase();
+                    const cardLevel = card.dataset.level;
+
+                    const matchesSearch = cardTitle.includes(searchTerm) || cardDept.includes(searchTerm);
+                    const matchesLevel = selectedLevel === 'All' || cardLevel === selectedLevel;
+                    const matchesDept = selectedDept === 'All' || cardDept === selectedDept.toLowerCase();
+
+                    if (matchesSearch && matchesLevel && matchesDept) {
+                        card.style.display = 'flex';
+                        visibleCardsCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show or hide the "no results" message
+                if (visibleCardsCount === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            }
+
+            // Attach event listeners to the filter controls
+            searchInput.addEventListener('input', applyFilters);
+            levelFilter.addEventListener('change', applyFilters);
+            deptFilter.addEventListener('change', applyFilters);
+
+            // Initial filter application on page load
+            applyFilters();
+        });
+    </script>
+</body>
+</html>

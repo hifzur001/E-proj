@@ -1,0 +1,1080 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Structure - Education Portal</title>
+
+
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --light-green: #dcfce7;
+            --accent-green: #34d399;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Enhanced styling for content below swiper */
+        .bg-light-green {
+            background-color: var(--light-green) !important;
+        }
+
+        .text-primary-green {
+            color: var(--primary-green) !important;
+        }
+
+        .text-dark-green {
+            color: var(--dark-green) !important;
+        }
+
+        .text-success-green {
+            color: var(--success-color) !important;
+        }
+
+        .text-accent-green {
+            color: var(--accent-green) !important;
+        }
+
+        .shadow-custom-light {
+            box-shadow: var(--shadow-light);
+        }
+
+        .shadow-custom-medium {
+            box-shadow: var(--shadow-medium);
+        }
+
+        .shadow-custom-heavy {
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Enhanced card styling */
+        .card {
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+            }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Card headers with gradients */
+        .card-header-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border: none;
+            padding: 1.5rem;
+        }
+
+        .card-header-success {
+            background: linear-gradient(135deg, var(--success-color), var(--accent-green));
+            border: none;
+            padding: 1.5rem;
+        }
+
+        .card-header-warning {
+            background: linear-gradient(135deg, var(--warning-color), #fbbf24);
+            border: none;
+            padding: 1.5rem;
+        }
+
+        /* Enhanced table styling */
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+            .table thead th {
+                background: linear-gradient(135deg, var(--light-green), #f0fdf4);
+                color: var(--dark-color);
+                border: none;
+                padding: 1rem;
+                font-weight: 600;
+            }
+
+            .table tbody tr {
+                transition: all 0.2s ease;
+            }
+
+                .table tbody tr:hover {
+                    background-color: var(--light-green);
+                    transform: scale(1.01);
+                }
+
+            .table tbody td {
+                padding: 1rem;
+                border-color: #e5e7eb;
+                vertical-align: middle;
+            }
+
+        /* Badge styling */
+        .badge-accent-green {
+            background: linear-gradient(135deg, var(--accent-green), var(--success-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .badge {
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+        }
+
+        /* Button enhancements */
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary-green);
+        }
+
+        /* Gradient backgrounds */
+        .bg-gradient-green {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+        }
+
+        /* Border styling */
+        .border-primary-green {
+            border-color: var(--primary-green) !important;
+            border-width: 2px !important;
+        }
+
+        .bg-primary-green {
+            background-color: var(--primary-green) !important;
+        }
+
+        /* Icon styling */
+        .fas {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .fas {
+            transform: scale(1.1);
+        }
+
+        /* Accordion styling */
+        .accordion-item {
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background: linear-gradient(135deg, var(--light-green), #f0fdf4);
+            border: none;
+            padding: 1.25rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+            .accordion-button:not(.collapsed) {
+                background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+                color: white;
+            }
+
+            .accordion-button:focus {
+                box-shadow: none;
+                border: none;
+            }
+
+        .accordion-body {
+            padding: 1.5rem;
+            background-color: var(--light-green);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Stats cards enhancement */
+        .display-4 {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lead {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        /* Contact section enhancement */
+        .text-white {
+            color: white !important;
+        }
+
+        .opacity-75 {
+            opacity: 0.75;
+        }
+
+        /* List styling */
+        .list-unstyled li {
+            padding: 0.5rem 0;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        /* Enhanced spacing */
+        .py-5 {
+            padding-top: 3rem !important;
+            padding-bottom: 3rem !important;
+        }
+
+        .mb-5 {
+            margin-bottom: 3rem !important;
+        }
+
+        .mt-5 {
+            margin-top: 3rem !important;
+        }
+
+        /* Text styling */
+        .text-muted {
+            color: #6b7280 !important;
+        }
+
+        .text-secondary {
+            color: #6b7280 !important;
+        }
+
+        .fw-bold {
+            font-weight: 700 !important;
+        }
+
+        .fw-semibold {
+            font-weight: 600 !important;
+        }
+
+        /* Container enhancements */
+        .container {
+            max-width: 1200px;
+        }
+
+        /* Row spacing */
+        .g-4 > * {
+            padding: 1rem;
+        }
+
+        .g-3 > * {
+            padding: 0.75rem;
+        }
+
+        /* Hero Section Styling */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        
+        @@keyframes fadeInUp {
+            to
+
+        {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .scroll-arrow {
+            width: 2px;
+            height: 30px;
+            background: white;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+            .scroll-arrow::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: -3px;
+                width: 8px;
+                height: 8px;
+                border-right: 2px solid white;
+                border-bottom: 2px solid white;
+                transform: rotate(45deg);
+            }
+
+        @@keyframes bounce {
+            0%, 20%, 50%, 80%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        40% {
+            transform: translateY(-10px);
+        }
+
+        60% {
+            transform: translateY(-5px);
+        }
+
+        }
+
+        /* Swiper customization */
+        .swiper-pagination-bullet {
+            background: white;
+            opacity: 0.5;
+        }
+
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            color: white;
+        }
+
+        @@media (max-width: 768px) {
+            .hero-title
+
+        {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+
+        .apply-btn, .explore-btn, .research-btn, .campus-btn, .global-btn, .partners-btn {
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section with Swiper (Fee Structure) -->
+    <section class="hero-section" id="home">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-1">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1">
+                                            <span class="badge-text">💰 Transparent Fee Structure</span>
+                                        </div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Affordable Education,
+                                            <span class="text-highlight">Clear Costs</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            We maintain a transparent fee policy with no hidden charges,
+                                            ensuring students and parents can plan their finances confidently.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#ug-fees" class="btn apply-btn btn-lg me-3" data-aos="flip-up">
+                                                <i class="fas fa-graduation-cap me-2"></i>UG Fee Details
+                                            </a>
+                                            <a href="#pg-fees" class="btn explore-btn text-white btn-lg" data-aos="flip-up">
+                                                <i class="fas fa-user-graduate me-2"></i>PG Fee Details
+                                            </a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>100%</h4><small>Transparency</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>0%</h4><small>Hidden Charges</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>10+</h4><small>Payment Modes</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>24/7</h4><small>Online Payment</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-2">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1"><span class="badge-text">📑 Easy Payment Plans</span></div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Flexible Options for
+                                            <span class="text-highlight">Every Student</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            Our installment plans and scholarships make quality education
+                                            accessible to students from diverse backgrounds.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#installments" class="btn research-btn btn-lg me-3" data-aos="fade-up"><i class="fas fa-calendar-alt me-2"></i>Installment Plans</a>
+                                            <a href="#scholarships" class="btn campus-btn text-white btn-lg" data-aos="fade-up"><i class="fas fa-hand-holding-usd me-2"></i>Scholarships</a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>50+</h4><small>Scholarships</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>5+</h4><small>Installment Options</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>70%</h4><small>Students Supported</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>₹10 Cr+</h4><small>Scholarship Fund</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="hero-slide hero-slide-3">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-10">
+                                    <div class="hero-content">
+                                        <div class="hero-badge animate-text delay-1"><span class="badge-text">🌏 Equal Opportunity</span></div>
+                                        <h1 class="hero-title animate-text delay-2">
+                                            Supporting Students
+                                            <span class="text-highlight">Across All Backgrounds</span>
+                                        </h1>
+                                        <p class="hero-subtitle animate-text delay-3">
+                                            We provide special financial aid programs for meritorious
+                                            students, economically weaker sections, and differently-abled students.
+                                        </p>
+                                        <div class="hero-buttons animate-text delay-4">
+                                            <a href="#aid-programs" class="btn global-btn btn-lg me-3" data-aos="zoom-in"><i class="fas fa-handshake me-2"></i>Financial Aid</a>
+                                            <a href="#govt-schemes" class="btn text-white partners-btn btn-lg" data-aos="zoom-in"><i class="fas fa-landmark me-2"></i>Govt. Schemes</a>
+                                        </div>
+                                        <div class="hero-stats animate-text delay-5">
+                                            <div class="row justify-content-center">
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>500+</h4><small>Beneficiaries</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>₹50 L+</h4><small>Annual Aid</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>15+</h4><small>Govt. Schemes</small></div></div>
+                                                <div class="col-md-3 col-6"><div class="stat-mini"><h4>100%</h4><small>Eligibility Support</small></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="scroll-indicator"><div class="scroll-arrow"></div></div>
+    </section>
+
+    <section class="py-5 bg-light-green">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="display-4 fw-bold text-primary-green" data-aos="fade-up">Fee Structure 2025-26</h2>
+                    <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Comprehensive fee details for all academic programs with transparent pricing</p>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3 col-6" data-aos="fade-up">
+                    <div class="card text-center border-0 shadow-custom-light h-100">
+                        <div class="card-body">
+                            <i class="fas fa-graduation-cap fa-2x text-primary-green mb-3"></i>
+                            <h4 class="fw-bold text-primary-green">6</h4>
+                            <small class="text-muted">Bachelor Programs</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card text-center border-0 shadow-custom-light h-100">
+                        <div class="card-body">
+                            <i class="fas fa-user-graduate fa-2x text-success-green mb-3"></i>
+                            <h4 class="fw-bold text-success-green">6</h4>
+                            <small class="text-muted">Master Programs</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card text-center border-0 shadow-custom-light h-100">
+                        <div class="card-body">
+                            <i class="fas fa-microscope fa-2x mb-3" style="color: var(--warning-color);"></i>
+                            <h4 class="fw-bold" style="color: var(--warning-color);">5</h4>
+                            <small class="text-muted">PhD Programs</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card text-center border-0 shadow-custom-light h-100">
+                        <div class="card-body">
+                            <i class="fas fa-users fa-2x text-accent-green mb-3"></i>
+                            <h4 class="fw-bold text-accent-green">800+</h4>
+                            <small class="text-muted">Total Seats</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Bachelor Degree Programs -->
+                <div class="col-12" id="bachelor-fees">
+                    <div class="card shadow-custom-medium border-0">
+                        <div class="card-header card-header-primary text-white">
+                            <h3 class="mb-0" data-aos="fade-up">
+                                <i class="fas fa-graduation-cap me-2"></i>Bachelor Degree Programs
+                            </h3>
+                            <small>Three-year bachelor's degree programs with comprehensive academic curriculum</small>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="fw-bold">Program</th>
+                                            <th class="fw-bold">Duration</th>
+                                            <th class="fw-bold">Tuition Fee</th>
+                                            <th class="fw-bold">Other Fees</th>
+                                            <th class="fw-bold">Total / Year</th>
+                                            <th class="fw-bold">Seats</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-semibold">B.Sc. Chemistry</td>
+                                            <td><span class="badge badge-accent-green">3 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 108,000 / year</td>
+                                            <td class="text-secondary">PKR 12,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 120,000 / year</td>
+                                            <td><span class="badge bg-secondary">60</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">B.A. French</td>
+                                            <td><span class="badge badge-accent-green">3 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 99,000 / year</td>
+                                            <td class="text-secondary">PKR 11,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 110,000 / year</td>
+                                            <td><span class="badge bg-secondary">40</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">B.A. Economics</td>
+                                            <td><span class="badge badge-accent-green">3 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 103,500 / year</td>
+                                            <td class="text-secondary">PKR 11,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 115,000 / year</td>
+                                            <td><span class="badge bg-secondary">80</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">B.A. Psychology</td>
+                                            <td><span class="badge badge-accent-green">3 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 108,000 / year</td>
+                                            <td class="text-secondary">PKR 12,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 120,000 / year</td>
+                                            <td><span class="badge bg-secondary">60</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">B.Sc. Geology</td>
+                                            <td><span class="badge badge-accent-green">3 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 112,500 / year</td>
+                                            <td class="text-secondary">PKR 12,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 125,000 / year</td>
+                                            <td><span class="badge bg-secondary">50</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">B.Sc. Mathematics</td>
+                                            <td><span class="badge badge-accent-green">3 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 103,500 / year</td>
+                                            <td class="text-secondary">PKR 11,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 115,000 / year</td>
+                                            <td><span class="badge bg-secondary">70</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Master Degree Programs -->
+                <div class="col-12 mt-5" id="master-fees">
+                    <div class="card shadow-custom-medium border-0">
+                        <div class="card-header card-header-success text-white">
+                            <h3 class="mb-0" data-aos="fade-up">
+                                <i class="fas fa-user-graduate me-2"></i>Master Degree Programs
+                            </h3>
+                            <small>Two-year master's degree programs with advanced specializations</small>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="fw-bold">Program</th>
+                                            <th class="fw-bold">Duration</th>
+                                            <th class="fw-bold">Tuition Fee</th>
+                                            <th class="fw-bold">Other Fees</th>
+                                            <th class="fw-bold">Total / Year</th>
+                                            <th class="fw-bold">Seats</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-semibold">M.Sc. Chemistry</td>
+                                            <td><span class="badge badge-accent-green">2 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 135,000 / year</td>
+                                            <td class="text-secondary">PKR 15,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 150,000 / year</td>
+                                            <td><span class="badge bg-secondary">30</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">M.A. French</td>
+                                            <td><span class="badge badge-accent-green">2 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 121,500 / year</td>
+                                            <td class="text-secondary">PKR 13,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 135,000 / year</td>
+                                            <td><span class="badge bg-secondary">20</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">M.A. Economics</td>
+                                            <td><span class="badge badge-accent-green">2 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 130,500 / year</td>
+                                            <td class="text-secondary">PKR 14,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 145,000 / year</td>
+                                            <td><span class="badge bg-secondary">40</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">M.A. Psychology</td>
+                                            <td><span class="badge badge-accent-green">2 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 135,000 / year</td>
+                                            <td class="text-secondary">PKR 15,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 150,000 / year</td>
+                                            <td><span class="badge bg-secondary">30</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">M.Sc. Geology</td>
+                                            <td><span class="badge badge-accent-green">2 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 139,500 / year</td>
+                                            <td class="text-secondary">PKR 15,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 155,000 / year</td>
+                                            <td><span class="badge bg-secondary">25</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">M.Sc. Mathematics</td>
+                                            <td><span class="badge badge-accent-green">2 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 130,500 / year</td>
+                                            <td class="text-secondary">PKR 14,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 145,000 / year</td>
+                                            <td><span class="badge bg-secondary">35</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PhD Programs -->
+                <div class="col-12 mt-5">
+                    <div class="card shadow-custom-medium border-0">
+                        <div class="card-header card-header-warning text-dark">
+                            <h3 class="mb-0" data-aos="fade-up">
+                                <i class="fas fa-microscope me-2"></i>PhD Programs
+                            </h3>
+                            <small>Research-focused doctoral programs with advanced research facilities</small>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="fw-bold">Program</th>
+                                            <th class="fw-bold">Duration</th>
+                                            <th class="fw-bold">Tuition Fee</th>
+                                            <th class="fw-bold">Other Fees</th>
+                                            <th class="fw-bold">Total / Year</th>
+                                            <th class="fw-bold">Seats</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-semibold">Ph.D. Chemistry</td>
+                                            <td><span class="badge badge-accent-green">3-5 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 162,000 / year</td>
+                                            <td class="text-secondary">PKR 18,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 180,000 / year</td>
+                                            <td><span class="badge bg-secondary">10</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">Ph.D. Economics</td>
+                                            <td><span class="badge badge-accent-green">3-5 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 157,500 / year</td>
+                                            <td class="text-secondary">PKR 17,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 175,000 / year</td>
+                                            <td><span class="badge bg-secondary">12</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">Ph.D. Psychology</td>
+                                            <td><span class="badge badge-accent-green">3-5 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 162,000 / year</td>
+                                            <td class="text-secondary">PKR 18,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 180,000 / year</td>
+                                            <td><span class="badge bg-secondary">8</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">Ph.D. Geology</td>
+                                            <td><span class="badge badge-accent-green">3-5 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 166,500 / year</td>
+                                            <td class="text-secondary">PKR 18,500 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 185,000 / year</td>
+                                            <td><span class="badge bg-secondary">8</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">Ph.D. Mathematics</td>
+                                            <td><span class="badge badge-accent-green">3-5 years</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 153,000 / year</td>
+                                            <td class="text-secondary">PKR 17,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 170,000 / year</td>
+                                            <td><span class="badge bg-secondary">10</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diploma Programs -->
+                <div class="col-12 mt-5">
+                    <div class="card shadow-custom-medium border-0">
+                        <div class="card-header card-header-warning text-dark">
+                            <h3 class="mb-0" data-aos="fade-up">
+                                <i class="fas fa-certificate me-2"></i>Diploma Programs
+                            </h3>
+                            <small>One-year diploma and certificate programs for specialized skills</small>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive" data-aos="fade-up" data-aos-delay="100">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="fw-bold">Program</th>
+                                            <th class="fw-bold">Duration</th>
+                                            <th class="fw-bold">Tuition Fee</th>
+                                            <th class="fw-bold">Other Fees</th>
+                                            <th class="fw-bold">Total / Year</th>
+                                            <th class="fw-bold">Seats</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-semibold">Diploma in French</td>
+                                            <td><span class="badge badge-accent-green">1 year</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 72,000 / year</td>
+                                            <td class="text-secondary">PKR 8,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 80,000 / year</td>
+                                            <td><span class="badge bg-secondary">30</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-semibold">Diploma in Applied Psychology</td>
+                                            <td><span class="badge badge-accent-green">1 year</span></td>
+                                            <td class="text-primary-green fw-semibold">PKR 81,000 / year</td>
+                                            <td class="text-secondary">PKR 9,000 / year</td>
+                                            <td class="fw-bold text-success-green">PKR 90,000 / year</td>
+                                            <td><span class="badge bg-secondary">25</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Options -->
+                <div class="col-12 mt-5">
+                    <h3 class="text-center mb-4" data-aos="fade-up">
+                        <i class="fas fa-credit-card me-2 text-primary-green"></i>Payment Options
+                    </h3>
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                            <div class="card h-100 shadow-custom-light border-0 hover-card">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-credit-card fa-3x text-primary-green"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark-green">Online Payment</h5>
+                                    <p class="text-muted small">Pay via net banking, credit/debit cards through secure payment gateway.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                            <div class="card h-100 shadow-custom-light border-0 hover-card">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-university fa-3x text-primary-green"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark-green">Bank Transfer</h5>
+                                    <p class="text-muted small">Direct bank transfer to institute's designated bank account. Contact finance for details.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card h-100 shadow-custom-light border-0 hover-card">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-calendar-alt fa-3x text-primary-green"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark-green">Installments</h5>
+                                    <p class="text-muted small">Flexible installment plans available. Contact finance office for customized payment schedules.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                            <div class="card h-100 shadow-custom-light border-0 hover-card">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-graduation-cap fa-3x text-primary-green"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark-green">Scholarship Deduction</h5>
+                                    <p class="text-muted small">Merit-based and need-based scholarships automatically applied to reduce fee burden.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Important Notes -->
+                <div class="col-12 mt-5">
+                    <div class="card border-primary-green shadow-custom-medium">
+                        <div class="card-header bg-primary-green text-white">
+                            <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i>Important Information</h4>
+                        </div>
+                        <div class="card-body bg-light-green">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success-green me-2"></i>All fees are in Pakistani Rupees (PKR)</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success-green me-2"></i>Fees are subject to annual revision</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success-green me-2"></i>Hostel and transportation charges are separate</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success-green me-2"></i>Merit scholarships up to 50% available</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success-green me-2"></i>Flexible installment plans offered</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success-green me-2"></i>No hidden charges or additional fees</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="col-12 mt-5">
+                    <h3 class="text-center mb-4" data-aos="fade-up">
+                        <i class="fas fa-question-circle me-2 text-primary-green"></i>Frequently Asked Questions
+                    </h3>
+                    <div class="accordion" id="feesFaq" data-aos="fade-up" data-aos-delay="100">
+                        <div class="accordion-item border-0 shadow-custom-light mb-3">
+                            <h2 class="accordion-header" id="heading-faq0">
+                                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-faq0" aria-expanded="true" aria-controls="collapse-faq0">
+                                    <i class="fas fa-question-circle me-2 text-primary-green"></i>
+                                    What is included in 'Other Fees'?
+                                </button>
+                            </h2>
+                            <div id="collapse-faq0" class="accordion-collapse collapse show" aria-labelledby="heading-faq0" data-bs-parent="#feesFaq">
+                                <div class="accordion-body bg-light-green">
+                                    <i class="fas fa-answer me-2 text-success-green"></i>
+                                    Other fees include examination fees, library charges, lab usage fees, student services, sports facilities, and administrative charges.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-custom-light mb-3">
+                            <h2 class="accordion-header" id="heading-faq1">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-faq1" aria-expanded="false" aria-controls="collapse-faq1">
+                                    <i class="fas fa-question-circle me-2 text-primary-green"></i>
+                                    Are scholarships available?
+                                </button>
+                            </h2>
+                            <div id="collapse-faq1" class="accordion-collapse collapse" aria-labelledby="heading-faq1" data-bs-parent="#feesFaq">
+                                <div class="accordion-body bg-light-green">
+                                    <i class="fas fa-answer me-2 text-success-green"></i>
+                                    Yes, we offer merit-based scholarships (up to 50% fee waiver), need-based financial aid, and special scholarships for outstanding students.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-custom-light mb-3">
+                            <h2 class="accordion-header" id="heading-faq2">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-faq2" aria-expanded="false" aria-controls="collapse-faq2">
+                                    <i class="fas fa-question-circle me-2 text-primary-green"></i>
+                                    Is there a refund policy?
+                                </button>
+                            </h2>
+                            <div id="collapse-faq2" class="accordion-collapse collapse" aria-labelledby="heading-faq2" data-bs-parent="#feesFaq">
+                                <div class="accordion-body bg-light-green">
+                                    <i class="fas fa-answer me-2 text-success-green"></i>
+                                    Yes, refund is available as per university guidelines. Please refer to the admissions handbook for detailed refund timelines and terms.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-custom-light mb-3">
+                            <h2 class="accordion-header" id="heading-faq3">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-faq3" aria-expanded="false" aria-controls="collapse-faq3">
+                                    <i class="fas fa-question-circle me-2 text-primary-green"></i>
+                                    Can I pay fees in installments?
+                                </button>
+                            </h2>
+                            <div id="collapse-faq3" class="accordion-collapse collapse" aria-labelledby="heading-faq3" data-bs-parent="#feesFaq">
+                                <div class="accordion-body bg-light-green">
+                                    <i class="fas fa-answer me-2 text-success-green"></i>
+                                    Yes, we offer flexible installment options. You can pay semester fees in 2-3 installments with prior approval from finance office.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-custom-light mb-3">
+                            <h2 class="accordion-header" id="heading-faq4">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-faq4" aria-expanded="false" aria-controls="collapse-faq4">
+                                    <i class="fas fa-question-circle me-2 text-primary-green"></i>
+                                    Are there any additional charges?
+                                </button>
+                            </h2>
+                            <div id="collapse-faq4" class="accordion-collapse collapse" aria-labelledby="heading-faq4" data-bs-parent="#feesFaq">
+                                <div class="accordion-body bg-light-green">
+                                    <i class="fas fa-answer me-2 text-success-green"></i>
+                                    Additional charges may apply for hostel accommodation, transportation, international programs, and specialized certification courses.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-custom-light mb-3">
+                            <h2 class="accordion-header" id="heading-faq5">
+                                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-faq5" aria-expanded="false" aria-controls="collapse-faq5">
+                                    <i class="fas fa-question-circle me-2 text-primary-green"></i>
+                                    What payment methods are accepted?
+                                </button>
+                            </h2>
+                            <div id="collapse-faq5" class="accordion-collapse collapse" aria-labelledby="heading-faq5" data-bs-parent="#feesFaq">
+                                <div class="accordion-body bg-light-green">
+                                    <i class="fas fa-answer me-2 text-success-green"></i>
+                                    We accept online payments, bank transfers, demand drafts, and cash payments at the finance office during working hours.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="col-12 mt-5">
+                    <div class="card shadow-custom-heavy border-0 bg-gradient-green">
+                        <div class="card-body text-center text-white">
+                            <h4 class="card-title mb-3">
+                                <i class="fas fa-headset me-2"></i>Need Help with Fee Information?
+                            </h4>
+                            <p class="mb-4">Our finance team is here to assist you with all fee-related queries and payment options.</p>
+                            <div class="row justify-content-center">
+                                <div class="col-md-4 mb-3">
+                                    <a href="mailto:finance@itmcollege.edu.pk" class="btn btn-light btn-lg w-100">
+                                        <i class="fas fa-envelope me-2"></i>finance@itmcollege.edu.pk
+                                    </a>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <a href="tel:+92-21-1234-5678" class="btn btn-outline-light btn-lg w-100">
+                                        <i class="fas fa-phone me-2"></i>+92-21-1234-5678
+                                    </a>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <a href="#" class="btn btn-outline-light btn-lg w-100">
+                                        <i class="fas fa-comments me-2"></i>Live Chat Support
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <small class="opacity-75">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Finance Office Hours: Monday - Friday, 9:00 AM - 5:00 PM
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            // Initialize Swiper
+            if (window.Swiper) {
+                new Swiper('.hero-swiper', {
+                    effect: 'fade',
+                    fadeEffect: { crossFade: true },
+                    loop: true,
+                    speed: 900,
+                    autoplay: {
+                        delay: 5000,
+                        disableOnInteraction: false
+                    },
+                    pagination: {
+                        el: '.hero-swiper .swiper-pagination',
+                        clickable: true
+                    },
+                    navigation: {
+                        nextEl: '.hero-swiper .swiper-button-next',
+                        prevEl: '.hero-swiper .swiper-button-prev'
+                    }
+                });
+            }
+
+            // Add hover effects for cards
+            document.querySelectorAll('.hover-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Initialize AOS (Animate On Scroll) if available
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    easing: 'ease-in-out',
+                    once: true
+                });
+            }
+        });
+    </script>
+</body>
+</html>

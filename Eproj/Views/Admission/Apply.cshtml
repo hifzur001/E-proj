@@ -1,0 +1,496 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --primary-green: #22c55e;
+            --dark-green: #16a34a;
+            --input-bg: #f8fafc;
+            --input-border: #e2e8f0;
+            --label-color: #166534;
+            --card-shadow: 0 8px 36px rgba(22, 165, 74, 0.08);
+        }
+
+        .form-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+            margin: auto;
+            max-width: 1100px;
+        }
+
+        .form-label {
+            color: var(--label-color);
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            border-radius: 0.95rem;
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            min-height: 46px;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: var(--primary-green);
+                box-shadow: 0 0 0 2px rgba(34,197,94,.15);
+                background: #fff;
+            }
+
+        .brillant-text {
+            font-weight: 700;
+            background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+            color: #fff;
+            border-radius: 2.5rem;
+            padding: 0.95rem 3.3rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+        }
+
+            .btn-submit:hover {
+                background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+                color: #fff;
+            }
+
+        #successModal {
+            background-color: rgba(0, 0, 0, 0.6);
+            position: fixed;
+            inset: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1055;
+        }
+
+        .success-modal-content {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 330px;
+            max-width: 95vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="form-card">
+            <h2 class="mb-4 text-center brillant-text">Application Form</h2>
+            <form id="appForm" onsubmit="return handleSubmit();" autocomplete="off">
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <label class="form-label">Course Level</label>
+                        <select class="form-select" id="Level" required onchange="updateCourses();">
+                            <option value="">Select Level</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Diploma">Diploma</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Course Name</label>
+                        <select class="form-select" id="Course" required onchange="updateBranches();"></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Branch/Specialization</label>
+                        <select class="form-select" id="Branch" onchange="autoFillDetails();"></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Department</label>
+                        <input type="text" class="form-control" id="Department" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Session/Year</label>
+                        <input type="text" class="form-control" id="Year" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Duration</label>
+                        <input type="text" class="form-control" id="Duration" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Fee (PKR)</label>
+                        <input type="text" class="form-control" id="Fee" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="FirstName" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="LastName" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="Email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" class="form-control" id="Phone" pattern="[0-9]{10,15}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" id="Gender" required>
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" id="DOB" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Study Mode</label>
+                        <select class="form-select" id="Mode" required>
+                            <option value="">Select</option>
+                            <option>Regular</option>
+                            <option>Professional</option>
+                            <option>Distance</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">10th Grade Percentage</label>
+                        <input type="text" class="form-control" id="Grade10Percentage">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Postal Address</label>
+                        <textarea class="form-control" id="Address" rows="2"></textarea>
+                    </div>
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-submit shadow-lg"><i class="fas fa-paper-plane me-2"></i>Apply Now</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="successModal">
+        <div class="success-modal-content">
+            <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+            <h3 class="mt-3 mb-2">Application Submitted Successfully!</h3>
+            <p class="text-muted">Thank you for your application. We will contact you soon.</p>
+            <button class="btn btn-primary mt-3" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Course data based on fee structure
+        const courseData = {
+            UG: {
+                "B.Sc. Chemistry": {
+                    branches: ["Chemistry"],
+                    department: "Department of Chemistry",
+                    duration: "3 years",
+                    fee: "PKR 120,000 / year",
+                    year: "2025-26"
+                },
+                "B.A. French": {
+                    branches: ["French Language & Literature"],
+                    department: "Department of Languages",
+                    duration: "3 years",
+                    fee: "PKR 110,000 / year",
+                    year: "2025-26"
+                },
+                "B.A. Economics": {
+                    branches: ["Economics"],
+                    department: "Department of Economics",
+                    duration: "3 years",
+                    fee: "PKR 115,000 / year",
+                    year: "2025-26"
+                },
+                "B.A. Psychology": {
+                    branches: ["Psychology"],
+                    department: "Department of Psychology",
+                    duration: "3 years",
+                    fee: "PKR 120,000 / year",
+                    year: "2025-26"
+                },
+                "B.Sc. Geology": {
+                    branches: ["Geology"],
+                    department: "Department of Earth Sciences",
+                    duration: "3 years",
+                    fee: "PKR 125,000 / year",
+                    year: "2025-26"
+                },
+                "B.Sc. Mathematics": {
+                    branches: ["Mathematics"],
+                    department: "Department of Mathematics",
+                    duration: "3 years",
+                    fee: "PKR 115,000 / year",
+                    year: "2025-26"
+                }
+            },
+            PG: {
+                "M.Sc. Chemistry": {
+                    branches: ["Organic Chemistry", "Inorganic Chemistry", "Physical Chemistry"],
+                    department: "Department of Chemistry",
+                    duration: "2 years",
+                    fee: "PKR 150,000 / year",
+                    year: "2025-26"
+                },
+                "M.A. French": {
+                    branches: ["French Language & Literature"],
+                    department: "Department of Languages",
+                    duration: "2 years",
+                    fee: "PKR 135,000 / year",
+                    year: "2025-26"
+                },
+                "M.A. Economics": {
+                    branches: ["Applied Economics", "Development Economics", "International Economics"],
+                    department: "Department of Economics",
+                    duration: "2 years",
+                    fee: "PKR 145,000 / year",
+                    year: "2025-26"
+                },
+                "M.A. Psychology": {
+                    branches: ["Clinical Psychology", "Counseling Psychology", "Educational Psychology"],
+                    department: "Department of Psychology",
+                    duration: "2 years",
+                    fee: "PKR 150,000 / year",
+                    year: "2025-26"
+                },
+                "M.Sc. Geology": {
+                    branches: ["Structural Geology", "Hydrogeology", "Environmental Geology"],
+                    department: "Department of Earth Sciences",
+                    duration: "2 years",
+                    fee: "PKR 155,000 / year",
+                    year: "2025-26"
+                },
+                "M.Sc. Mathematics": {
+                    branches: ["Pure Mathematics", "Applied Mathematics", "Statistics"],
+                    department: "Department of Mathematics",
+                    duration: "2 years",
+                    fee: "PKR 145,000 / year",
+                    year: "2025-26"
+                }
+            },
+            PhD: {
+                "Ph.D. Chemistry": {
+                    branches: ["Organic Chemistry", "Inorganic Chemistry", "Physical Chemistry", "Analytical Chemistry"],
+                    department: "Department of Chemistry",
+                    duration: "3-5 years",
+                    fee: "PKR 180,000 / year",
+                    year: "2025-26"
+                },
+                "Ph.D. Economics": {
+                    branches: ["Econometrics", "Development Economics", "International Trade"],
+                    department: "Department of Economics",
+                    duration: "3-5 years",
+                    fee: "PKR 175,000 / year",
+                    year: "2025-26"
+                },
+                "Ph.D. Psychology": {
+                    branches: ["Clinical Psychology", "Cognitive Psychology", "Social Psychology"],
+                    department: "Department of Psychology",
+                    duration: "3-5 years",
+                    fee: "PKR 180,000 / year",
+                    year: "2025-26"
+                },
+                "Ph.D. Geology": {
+                    branches: ["Structural Geology", "Petrology", "Environmental Geology"],
+                    department: "Department of Earth Sciences",
+                    duration: "3-5 years",
+                    fee: "PKR 185,000 / year",
+                    year: "2025-26"
+                },
+                "Ph.D. Mathematics": {
+                    branches: ["Pure Mathematics", "Applied Mathematics", "Mathematical Statistics"],
+                    department: "Department of Mathematics",
+                    duration: "3-5 years",
+                    fee: "PKR 170,000 / year",
+                    year: "2025-26"
+                }
+            },
+            Diploma: {
+                "Diploma in French": {
+                    branches: ["French Language"],
+                    department: "Department of Languages",
+                    duration: "1 year",
+                    fee: "PKR 80,000 / year",
+                    year: "2025-26"
+                },
+                "Diploma in Applied Psychology": {
+                    branches: ["Applied Psychology"],
+                    department: "Department of Psychology",
+                    duration: "1 year",
+                    fee: "PKR 90,000 / year",
+                    year: "2025-26"
+                }
+            }
+        };
+
+        function updateCourses() {
+            const level = document.getElementById('Level').value;
+            const courseSelect = document.getElementById('Course');
+            const branchSelect = document.getElementById('Branch');
+
+            // Clear existing options
+            courseSelect.innerHTML = '<option value="">Select Course</option>';
+            branchSelect.innerHTML = '<option value="">Select Branch</option>';
+
+            // Clear other fields
+            clearDetails();
+
+            if (level && courseData[level]) {
+                const courses = Object.keys(courseData[level]);
+                courses.forEach(course => {
+                    const option = document.createElement('option');
+                    option.value = course;
+                    option.textContent = course;
+                    courseSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateBranches() {
+            const level = document.getElementById('Level').value;
+            const course = document.getElementById('Course').value;
+            const branchSelect = document.getElementById('Branch');
+
+            // Clear existing options
+            branchSelect.innerHTML = '<option value="">Select Branch</option>';
+
+            // Clear other fields
+            clearDetails();
+
+            if (level && course && courseData[level] && courseData[level][course]) {
+                const branches = courseData[level][course].branches;
+                branches.forEach(branch => {
+                    const option = document.createElement('option');
+                    option.value = branch;
+                    option.textContent = branch;
+                    branchSelect.appendChild(option);
+                });
+            }
+        }
+
+        function autoFillDetails() {
+            const level = document.getElementById('Level').value;
+            const course = document.getElementById('Course').value;
+            const branch = document.getElementById('Branch').value;
+
+            if (level && course && branch && courseData[level] && courseData[level][course]) {
+                const courseInfo = courseData[level][course];
+
+                document.getElementById('Department').value = courseInfo.department;
+                document.getElementById('Duration').value = courseInfo.duration;
+                document.getElementById('Fee').value = courseInfo.fee;
+                document.getElementById('Year').value = courseInfo.year;
+            }
+        }
+
+        function clearDetails() {
+            document.getElementById('Department').value = '';
+            document.getElementById('Duration').value = '';
+            document.getElementById('Fee').value = '';
+            document.getElementById('Year').value = '';
+        }
+
+        function handleSubmit() {
+            // Prevent form submission
+            event.preventDefault();
+
+            // Get form data
+            const formData = {
+                level: document.getElementById('Level').value,
+                course: document.getElementById('Course').value,
+                branch: document.getElementById('Branch').value,
+                department: document.getElementById('Department').value,
+                year: document.getElementById('Year').value,
+                duration: document.getElementById('Duration').value,
+                fee: document.getElementById('Fee').value,
+                firstName: document.getElementById('FirstName').value,
+                lastName: document.getElementById('LastName').value,
+                email: document.getElementById('Email').value,
+                phone: document.getElementById('Phone').value,
+                gender: document.getElementById('Gender').value,
+                dob: document.getElementById('DOB').value,
+                mode: document.getElementById('Mode').value,
+                grade10: document.getElementById('Grade10Percentage').value,
+                address: document.getElementById('Address').value
+            };
+
+            // Validate required fields
+            const requiredFields = ['level', 'course', 'firstName', 'lastName', 'email', 'phone', 'gender', 'dob', 'mode'];
+            const missingFields = requiredFields.filter(field => !formData[field]);
+
+            if (missingFields.length > 0) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Missing Information',
+                    text: 'Please fill in all required fields',
+                    confirmButtonColor: '#22c55e'
+                });
+                return false;
+            }
+
+            // Generate Application ID
+            const randomNumber = Math.floor(Math.random() * 9000) + 1000; // 4-digit random number
+            const applicationId = `ITM${formData.firstName.toUpperCase()}${formData.course.replace(/[.\s]/g, '').toUpperCase()}${randomNumber}`;
+
+            // Show SweetAlert with Application ID
+            Swal.fire({
+                icon: 'success',
+                title: 'Application Submitted Successfully!',
+                html: `
+                    <div style="text-align: center; padding: 20px;">
+                        <h3 style="color: #22c55e; margin-bottom: 20px;">Your Application ID</h3>
+                        <div style="background: #f0f9ff; border: 2px solid #22c55e; border-radius: 10px; padding: 15px; margin: 15px 0;">
+                            <h2 style="color: #16a34a; font-weight: bold; margin: 0; font-size: 1.5rem;">${applicationId}</h2>
+                        </div>
+                        <p style="color: #666; margin-top: 15px;">
+                            <strong>Candidate:</strong> ${formData.firstName} ${formData.lastName}<br>
+                            <strong>Course:</strong> ${formData.course}<br>
+                            <strong>Branch:</strong> ${formData.branch || 'General'}
+                        </p>
+                        <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 5px; padding: 10px; margin-top: 15px;">
+                            <small style="color: #856404;">
+                                <i class="fas fa-info-circle"></i>
+                                Please save this Application ID for future reference. You will receive a confirmation email shortly.
+                            </small>
+                        </div>
+                    </div>
+                `,
+                showConfirmButton: true,
+                confirmButtonText: 'Continue',
+                confirmButtonColor: '#22c55e',
+                allowOutsideClick: false,
+                customClass: {
+                    popup: 'animated fadeInDown'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Reset form after confirmation
+                    document.getElementById('appForm').reset();
+                    clearDetails();
+                }
+            });
+
+            return false;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
